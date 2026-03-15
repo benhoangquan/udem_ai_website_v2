@@ -55,6 +55,9 @@
     "vpExternalComms": "VP - External Communications",
     "vpResearch": "VP - Research (Paper Distillation)",
     "projectCoordinator": "Project Coordinator",
+    "videoGameCoordinator": "Video Game Coordinator",
+    "generalMembersTitle": "Members",
+    "generalMembersSubtitle": "Active members contributing to the club",
     "advisorsTitle": "Advisors",
     "advisorsSubtitle": "Guidance and mentorship"
   },

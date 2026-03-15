@@ -20,20 +20,26 @@ const teamMembers = [
     github: "https://github.com/benhoangquan",
   },
   {
-    name: "Emil Rose Levy",
-    roleKey: "vpExternalComms",
-    linkedin: "https://www.linkedin.com/in/emil-rose-levy-519b03242/",
-  },
-  {
-    name: "Alexandre Tancrède",
-    roleKey: "vpResearch",
-    linkedin: "https://www.linkedin.com/in/alexandre-tancr%C3%A8de/",
-  },
-  {
     name: "Maryam Bani-Otero",
     roleKey: "projectCoordinator",
     linkedin: "https://www.linkedin.com/in/maryam-bani-otero/",
     github: "https://github.com/maryambani",
+  },
+  {
+    name: "Anton S. Messmer",
+    roleKey: "videoGameCoordinator",
+  },
+];
+
+// General members data
+const generalMembers = [
+  {
+    name: "Emil Rose Levy",
+    linkedin: "https://www.linkedin.com/in/emil-rose-levy-519b03242/",
+  },
+  {
+    name: "Alexandre Tancrède",
+    linkedin: "https://www.linkedin.com/in/alexandre-tancr%C3%A8de/",
   },
 ];
 
@@ -99,6 +105,41 @@ const TeamPage: React.FC = () => {
                         <Github size={20} />
                       </a>
                     )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {/* General Members Section */}
+          <h2 className="text-3xl font-bold mt-16 mb-4 text-seth-coral">
+            {t("generalMembersTitle")}
+          </h2>
+          <p className="text-lg text-seth-coral/80 mb-8">
+            {t("generalMembersSubtitle")}
+          </p>
+
+          <ul className="space-y-6">
+            {generalMembers.map((member) => (
+              <li
+                key={member.name}
+                className="flex items-start gap-3 text-seth-coral"
+              >
+                <span className="text-2xl">•</span>
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <span className="text-xl font-semibold">
+                      {member.name}
+                    </span>
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
+                      aria-label={`${member.name}'s LinkedIn`}
+                    >
+                      <Linkedin size={20} />
+                    </a>
                   </div>
                 </div>
               </li>
