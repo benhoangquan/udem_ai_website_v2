@@ -15,7 +15,7 @@ const teamMembers = [
   },
   {
     name: "Quan Tran",
-    roleKey: "vpLogistics",
+    roleKey: "vicePresident",
     linkedin: "https://www.linkedin.com/in/benhoangquan/",
     github: "https://github.com/benhoangquan",
   },
