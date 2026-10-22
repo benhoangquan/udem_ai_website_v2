@@ -42,7 +42,7 @@ export async function getActivities(
         startDateTime,
         mainImage: data.mainImage,
         location: data.location,
-        recurrence: data.recurrence,
+        ...(data.recurrence ? { recurrence: data.recurrence } : {}),
       };
     });
 

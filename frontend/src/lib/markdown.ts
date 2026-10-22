@@ -16,7 +16,29 @@ export function parseMarkdownFile(
 }
 
 /**
- * Get all markdown files from a directory
+ * Recursively walk a directory and return all .md files (full paths),
+ * including files in subdirectories (e.g., year folders like 2025/, 2026/).
+ */
+function collectMarkdownFiles(dir: string): string[] {
+  if (!fs.existsSync(dir)) {
+    return [];
+  }
+
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const entryPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectMarkdownFiles(entryPath));
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      results.push(entryPath);
+    }
+  }
+
+  return results;
+}
+
+/**
+ * Get all markdown files from a directory (searched recursively)
  * @param directory - The directory name (e.g., 'activities', 'members')
  * @param locale - Optional locale (e.g., 'en', 'fr'). If not provided, uses default directory structure
  */
@@ -40,10 +62,7 @@ export function getMarkdownFiles(directory: string, locale?: string): string[] {
     return [];
   }
 
-  return fs
-    .readdirSync(fullPath)
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => path.join(fullPath, file));
+  return collectMarkdownFiles(fullPath);
 }
 
 /**
