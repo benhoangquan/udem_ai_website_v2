@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/router";
 import LanguageToggle from "./LanguageToggle";
+import { locales, type Locale } from "@/i18n/config";
 
 interface Props {
   isOpen: boolean;
@@ -16,13 +17,18 @@ const MobileMenu: React.FC<Props> = ({ isOpen, onClose }) => {
   const t = useTranslations("nav");
   const tSocial = useTranslations("social");
   const router = useRouter();
-  const locale = router.locale || "en";
+  const pathLocale = router.asPath.split("/")[1];
+  const locale = (
+    locales.includes(pathLocale as Locale) ? pathLocale : router.locale || "en"
+  ) as Locale;
 
   const menuItems = [
     { href: `/${locale}`, label: t("home") },
     { href: `/${locale}/about`, label: t("about") },
     { href: `/${locale}/team`, label: t("team") },
+    { href: `/${locale}/research`, label: t("research") },
     { href: `/${locale}/projects`, label: t("projects") },
+    { href: `/${locale}/blog`, label: t("blog") },
     { href: `/${locale}/presentations`, label: t("presentations") },
     { href: `/${locale}#resources`, label: t("resources") },
   ];
@@ -39,8 +45,9 @@ const MobileMenu: React.FC<Props> = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className={`fixed inset-0 bg-seth-coral z-50 flex items-center justify-center transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
+      className={`fixed inset-0 bg-seth-coral z-50 flex items-center justify-center transition-opacity duration-300 ${
+        isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+      }`}
       role="dialog"
       aria-modal="true"
       aria-hidden={!isOpen}

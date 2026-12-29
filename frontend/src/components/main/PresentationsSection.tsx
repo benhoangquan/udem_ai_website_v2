@@ -24,7 +24,6 @@ const PresentationsSection: React.FC = () => {
         { title: "Week 2", link: "/presentations/w26/lecture2.pdf" },
       ],
     },
-
   ];
 
   return (

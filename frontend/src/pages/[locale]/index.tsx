@@ -4,20 +4,25 @@ import Head from "next/head";
 import ContactSection from "@/components/main/ContactSection";
 import ProjectsSection from "@/components/main/ProjectsSection";
 import ReadingSection from "@/components/main/ReadingSection";
-import EducationSection from "@/components/main/ReadingSection"; // Renaming might be confusing, checking imports
 
 import EventsCalendar from "@/components/main/EventsCalendar";
 
 import { getActivities } from "@/services/activityService";
 import { ActivityDisplay } from "@/types/activity";
+import { getPosts, getProjects, getResearch } from "@/services/contentService";
+import { PostMeta, ProjectItem, ResearchItem } from "@/types/content";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { locales } from "@/i18n/config";
 
 interface HomeProps {
+  locale: string;
   activities: ActivityDisplay[];
+  research: ResearchItem[];
+  projects: ProjectItem[];
+  posts: PostMeta[];
 }
 
-export default function Home({ activities }: HomeProps) {
+export default function Home({ locale, research, projects, posts }: HomeProps) {
   return (
     <main className="bg-cream">
       <Head>
@@ -38,7 +43,12 @@ export default function Home({ activities }: HomeProps) {
       </Head>
       <HeroSection />
       <EventsCalendar />
-      <ProjectsSection />
+      <ProjectsSection
+        locale={locale}
+        research={research}
+        projects={projects}
+        posts={posts}
+      />
       {/* <div id="activities">
         <ActivitiesSection activities={activities} />
       </div> */}
@@ -63,7 +73,11 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
   return {
     props: {
+      locale,
       activities,
+      research: getResearch(),
+      projects: getProjects(),
+      posts: getPosts(locale),
       messages,
     },
     revalidate: 60,

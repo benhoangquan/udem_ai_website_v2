@@ -7,7 +7,8 @@
     "projects": "Projets",
     "about": "À propos",
     "blog": "Blogue",
-    "presentations": "Présentations"
+    "presentations": "Présentations",
+    "research": "Recherche"
   },
   "hero": {
     "greeting": "Club Intelligence Artificielle de",
@@ -56,10 +57,19 @@
     "vpResearch": "VP - Recherche (Distillation de Papiers)",
     "projectCoordinator": "Coordonnatrice de projet",
     "videoGameCoordinator": "Coordonnateur de Jeux Vidéo",
-    "generalMembersTitle": "Membres",
+    "generalMembersTitle": "Membres actifs",
     "generalMembersSubtitle": "Membres actifs contribuant au club",
     "advisorsTitle": "Conseillers",
-    "advisorsSubtitle": "Orientation et mentorat"
+    "advisorsSubtitle": "Orientation et mentorat",
+    "coPresident": "Co-Président",
+    "leadSafety": "Responsable de recherche, sécurité de l’IA",
+    "leadAgents": "Responsable de recherche, agents IA",
+    "leadPhysicalAI": "Responsable de recherche, IA physique",
+    "leadAI4Science": "Responsable de recherche, IA pour la science",
+    "leadLifeSciences": "Responsable de recherche, sciences de la vie",
+    "marketing": "Marketing",
+    "academicRelations": "Relations académiques",
+    "fundingRelations": "Relations externes (financement)"
   },
   "social": {
     "email": "COURRIEL",
@@ -74,9 +84,11 @@
     "backToHome": "Retour à l'accueil"
   },
   "blog": {
-    "redirecting": "Redirection vers le blogue...",
-    "message": "Nous mettons en place notre blogue. Revenez bientôt!",
-    "clickHere": "Cliquez ici si vous n'êtes pas redirigé automatiquement"
+    "title": "Blogue",
+    "description": "Nouvelles, comptes rendus et notes de lecture d’UdeM AI.",
+    "empty": "Aucun article pour le moment.",
+    "back": "Tous les articles",
+    "seeAll": "Tous les articles →"
   },
   "resources": {
     "redirecting": "Redirection vers les ressources...",
@@ -96,8 +108,14 @@
     "paper3Authors": "Vaswani et al. (2017)"
   },
   "projects": {
-    "title": "Projets",
-    "comingSoon": "Projets à venir bientôt..."
+    "title": "Nos projets",
+    "description": "Ce que nos groupes de recherche développent en ce moment.",
+    "seeAll": "Tous les projets →",
+    "active": "En cours",
+    "completed": "Terminé",
+    "lead": "Responsable",
+    "members": "Membres",
+    "view": "Voir le projet"
   },
   "about": {
     "title": "À propos de nous",
@@ -123,5 +141,14 @@
     "open": "Ouvrir",
     "viewing": "En cours",
     "selectPresentation": "Sélectionnez une présentation à visualiser"
+  },
+  "research": {
+    "title": "Notre recherche",
+    "description": "Articles et résultats de compétitions de recherche des membres d’UdeM AI.",
+    "empty": "À venir au T1 2027.",
+    "seeAll": "Toute la recherche →",
+    "paper": "Article",
+    "competition": "Compétition",
+    "read": "Lire"
   }
 }
