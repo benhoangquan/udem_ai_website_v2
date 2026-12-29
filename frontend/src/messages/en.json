@@ -7,7 +7,8 @@
     "projects": "Projects",
     "about": "About",
     "blog": "Blog",
-    "presentations": "Presentations"
+    "presentations": "Presentations",
+    "research": "Research"
   },
   "hero": {
     "greeting": "Artificial Intelligence Club of",
@@ -56,10 +57,19 @@
     "vpResearch": "VP - Research (Paper Distillation)",
     "projectCoordinator": "Project Coordinator",
     "videoGameCoordinator": "Video Game Coordinator",
-    "generalMembersTitle": "Members",
+    "generalMembersTitle": "Active Members",
     "generalMembersSubtitle": "Active members contributing to the club",
     "advisorsTitle": "Advisors",
-    "advisorsSubtitle": "Guidance and mentorship"
+    "advisorsSubtitle": "Guidance and mentorship",
+    "coPresident": "Co-President",
+    "leadSafety": "Lead Researcher, AI Safety",
+    "leadAgents": "Lead Researcher, AI Agents",
+    "leadPhysicalAI": "Lead Researcher, Physical AI",
+    "leadAI4Science": "Lead Researcher, AI for Science",
+    "leadLifeSciences": "Lead Researcher, Life Sciences",
+    "marketing": "Marketing",
+    "academicRelations": "Academic Relations",
+    "fundingRelations": "External Relations (Funding)"
   },
   "social": {
     "email": "EMAIL",
@@ -74,9 +84,11 @@
     "backToHome": "Back to Home"
   },
   "blog": {
-    "redirecting": "Redirecting to Blog...",
-    "message": "We're setting up our blog. Check back soon!",
-    "clickHere": "Click here if you are not redirected automatically"
+    "title": "Blog",
+    "description": "News, write-ups and paper notes from UdeM AI.",
+    "empty": "No posts yet.",
+    "back": "All posts",
+    "seeAll": "All posts →"
   },
   "resources": {
     "redirecting": "Redirecting to Resources...",
@@ -96,8 +108,14 @@
     "paper3Authors": "Vaswani et al. (2017)"
   },
   "projects": {
-    "title": "Projects",
-    "comingSoon": "Projects Coming Soon..."
+    "title": "Our Projects",
+    "description": "What our research groups are building right now.",
+    "seeAll": "All projects →",
+    "active": "In progress",
+    "completed": "Completed",
+    "lead": "Lead",
+    "members": "Members",
+    "view": "View project"
   },
   "about": {
     "title": "About Us",
@@ -123,5 +141,14 @@
     "open": "Open",
     "viewing": "Viewing",
     "selectPresentation": "Select a presentation to view"
+  },
+  "research": {
+    "title": "Our Research",
+    "description": "Papers and research competition results from UdeM AI members.",
+    "empty": "Coming in Q1 2027.",
+    "seeAll": "All research →",
+    "paper": "Paper",
+    "competition": "Competition",
+    "read": "Read"
   }
 }

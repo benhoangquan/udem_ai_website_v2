@@ -24,7 +24,10 @@ const ReadingSection: React.FC = () => {
   ];
 
   return (
-    <div id="resources" className="bg-seth-coral/10 py-16 text-seth-coral">
+    <div
+      id="resources"
+      className="bg-seth-coral/10 py-16 text-seth-coral scroll-mt-24"
+    >
       <div className="container mx-auto px-6 max-w-5xl">
         <h2 className="text-4xl font-bold mb-8">{t("title")}</h2>
 

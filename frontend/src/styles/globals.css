@@ -172,3 +172,50 @@ body {
 .nav-dot:not(.active) {
   opacity: 0.4;
 }
+
+/* Rendered Markdown in blog posts (no typography plugin installed). */
+.post-body {
+  @apply text-lg leading-relaxed text-gray-800;
+}
+.post-body h2 {
+  @apply text-3xl font-bold mt-10 mb-4 text-seth-coral;
+}
+.post-body h3 {
+  @apply text-2xl font-semibold mt-8 mb-3 text-seth-coral;
+}
+.post-body p,
+.post-body ul,
+.post-body ol,
+.post-body pre,
+.post-body table,
+.post-body blockquote {
+  @apply mb-5;
+}
+.post-body ul {
+  @apply list-disc pl-6;
+}
+.post-body ol {
+  @apply list-decimal pl-6;
+}
+.post-body a {
+  @apply underline text-seth-coral;
+}
+.post-body code {
+  @apply bg-seth-coral/10 px-1 rounded;
+}
+.post-body pre {
+  @apply bg-gray-900 text-gray-100 p-4 rounded overflow-x-auto;
+}
+.post-body pre code {
+  @apply bg-transparent p-0;
+}
+.post-body blockquote {
+  @apply border-l-4 border-seth-coral/40 pl-4 italic;
+}
+.post-body img {
+  @apply rounded my-6 max-w-full;
+}
+.post-body th,
+.post-body td {
+  @apply border border-gray-300 px-3 py-2;
+}

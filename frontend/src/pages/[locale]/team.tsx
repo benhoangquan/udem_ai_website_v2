@@ -5,41 +5,64 @@ import { locales } from "@/i18n/config";
 import { useTranslations } from "next-intl";
 import { Linkedin, Github } from "lucide-react";
 
-// Team members data - roleKey references translation keys
+// Executive team. Each roleKey references a "members" translation key.
 const teamMembers = [
   {
     name: "Anas Elghoudane",
-    roleKey: "president",
+    roleKeys: ["coPresident", "leadPhysicalAI", "academicRelations"],
     linkedin: "https://www.linkedin.com/in/anas-elghoudane-a1240b2b6/",
     github: "https://github.com/Nas01010101",
   },
   {
-    name: "Quan Tran",
-    roleKey: "vicePresident",
-    linkedin: "https://www.linkedin.com/in/benhoangquan/",
-    github: "https://github.com/benhoangquan",
+    name: "Pierre Duhoux",
+    roleKeys: ["coPresident", "leadSafety", "academicRelations"],
+    linkedin: "https://www.linkedin.com/in/pierre-duhoux/",
+    github: "https://github.com/pierreduh",
+  },
+  {
+    name: "Alexandre Tancrède",
+    roleKeys: ["coPresident", "leadAI4Science"],
+    linkedin: "https://www.linkedin.com/in/alexandre-tancr%C3%A8de/",
+    github: "https://github.com/Alex64-1149",
+  },
+  {
+    name: "William Caron-Bastarache",
+    roleKeys: ["leadAgents", "fundingRelations"],
+    linkedin: "https://www.linkedin.com/in/william-caron-bastarache/",
+    github: "https://github.com/will13cb",
   },
   {
     name: "Maryam Bani-Otero",
-    roleKey: "projectCoordinator",
+    roleKeys: ["leadLifeSciences"],
     linkedin: "https://www.linkedin.com/in/maryam-bani-otero/",
     github: "https://github.com/maryambani",
   },
   {
-    name: "Anton S. Messmer",
-    roleKey: "videoGameCoordinator",
+    name: "Quan Tran",
+    roleKeys: ["leadPhysicalAI", "marketing"],
+    linkedin: "https://www.linkedin.com/in/benhoangquan/",
+    github: "https://github.com/benhoangquan",
   },
 ];
 
-// General members data
-const generalMembers = [
+// Active members verified from LinkedIn
+const activeMembers: { name: string; linkedin: string; github?: string }[] = [
   {
-    name: "Emil Rose Levy",
-    linkedin: "https://www.linkedin.com/in/emil-rose-levy-519b03242/",
+    name: "Michael Diop",
+    linkedin: "https://www.linkedin.com/in/michael-diop-1aa688270/",
   },
   {
-    name: "Alexandre Tancrède",
-    linkedin: "https://www.linkedin.com/in/alexandre-tancr%C3%A8de/",
+    name: "Reem Habib",
+    linkedin: "https://www.linkedin.com/in/reem-habib-2b121320a/",
+  },
+  {
+    name: "Soumba Camara",
+    linkedin: "https://www.linkedin.com/in/soumba-camara-31707b1a4/",
+  },
+  {
+    name: "Amine Kobeissi",
+    linkedin: "https://www.linkedin.com/in/amine-kobeissi/",
+    github: "https://github.com/AKobeissi",
   },
 ];
 
@@ -61,7 +84,7 @@ const TeamPage: React.FC = () => {
   return (
     <>
       <Head>
-        <title>{t("title")} | UdeM AI</title>
+        <title>{`${t("title")} | UdeM AI`}</title>
         <meta name="description" content="Meet the team behind UdeM AI" />
       </Head>
 
@@ -78,13 +101,63 @@ const TeamPage: React.FC = () => {
                 key={member.name}
                 className="flex items-start gap-3 text-seth-coral"
               >
-                <span className="text-2xl">•</span>
+                <span className="text-2xl leading-7" aria-hidden="true">
+                  •
+                </span>
                 <div className="flex-1">
                   <div className="flex items-center gap-3 flex-wrap">
                     <span className="text-xl font-semibold">{member.name}</span>
-                    <span className="text-lg text-seth-coral/70">
-                      — {t(member.roleKey)}
-                    </span>
+                    {member.linkedin && (
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
+                        aria-label={`${member.name}'s LinkedIn`}
+                      >
+                        <Linkedin size={20} />
+                      </a>
+                    )}
+                    {member.github && (
+                      <a
+                        href={member.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
+                        aria-label={`${member.name}'s GitHub`}
+                      >
+                        <Github size={20} />
+                      </a>
+                    )}
+                  </div>
+                  <p className="text-base text-gray-700 mt-1">
+                    {member.roleKeys.map((key) => t(key)).join(" · ")}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {/* Active Members Section */}
+          <h2 className="text-3xl font-bold mt-16 mb-4 text-seth-coral">
+            {t("generalMembersTitle")}
+          </h2>
+          <p className="text-lg text-seth-coral/80 mb-8">
+            {t("generalMembersSubtitle")}
+          </p>
+
+          <ul className="space-y-6">
+            {activeMembers.map((member) => (
+              <li
+                key={member.name}
+                className="flex items-start gap-3 text-seth-coral"
+              >
+                <span className="text-2xl leading-7" aria-hidden="true">
+                  •
+                </span>
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <span className="text-xl font-semibold">{member.name}</span>
                     <a
                       href={member.linkedin}
                       target="_blank"
@@ -111,41 +184,6 @@ const TeamPage: React.FC = () => {
             ))}
           </ul>
 
-          {/* General Members Section */}
-          <h2 className="text-3xl font-bold mt-16 mb-4 text-seth-coral">
-            {t("generalMembersTitle")}
-          </h2>
-          <p className="text-lg text-seth-coral/80 mb-8">
-            {t("generalMembersSubtitle")}
-          </p>
-
-          <ul className="space-y-6">
-            {generalMembers.map((member) => (
-              <li
-                key={member.name}
-                className="flex items-start gap-3 text-seth-coral"
-              >
-                <span className="text-2xl">•</span>
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <span className="text-xl font-semibold">
-                      {member.name}
-                    </span>
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
-                      aria-label={`${member.name}'s LinkedIn`}
-                    >
-                      <Linkedin size={20} />
-                    </a>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-
           {/* Advisors Section */}
           <h2 className="text-3xl font-bold mt-16 mb-4 text-seth-coral">
             {t("advisorsTitle")}
@@ -160,7 +198,9 @@ const TeamPage: React.FC = () => {
                 key={advisor.name}
                 className="flex items-start gap-3 text-seth-coral"
               >
-                <span className="text-2xl">•</span>
+                <span className="text-2xl leading-7" aria-hidden="true">
+                  •
+                </span>
                 <div className="flex-1">
                   <div className="flex items-center gap-3 flex-wrap">
                     <span className="text-xl font-semibold">

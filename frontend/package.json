@@ -17,6 +17,7 @@
     "gray-matter": "^4.0.3",
     "husky": "^9.1.7",
     "lucide-react": "^0.475.0",
+    "marked": "^15.0.12",
     "next": "^15.5.7",
     "next-intl": "^4.5.5",
     "prettier": "^3.6.2",
