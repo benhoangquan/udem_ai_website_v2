@@ -1,10 +1,11 @@
-import Head from "next/head";
-import Link from "next/link";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { useTranslations } from "next-intl";
 import { locales } from "@/i18n/config";
 import { getPost, getPosts } from "@/services/contentService";
 import { Post } from "@/types/content";
+import { formatDate } from "@/lib/format";
+import Article from "@/components/common/Article";
+import Seo from "@/components/ui/Seo";
 
 export default function BlogPost({
   post,
@@ -17,29 +18,13 @@ export default function BlogPost({
 
   return (
     <>
-      <Head>
-        <title>{`${post.title} | UdeM AI`}</title>
-        {post.summary && <meta name="description" content={post.summary} />}
-      </Head>
-      <main className="min-h-screen bg-cream pt-24 text-seth-coral">
-        <article className="container mx-auto px-6 max-w-3xl py-16">
-          <Link
-            href={`/${locale}/blog`}
-            className="font-bold underline hover:opacity-80"
-          >
-            ← {t("back")}
-          </Link>
-          <h1 className="text-5xl font-bold mt-6 mb-2">{post.title}</h1>
-          <p className="text-gray-600 mb-10">
-            {post.date} · {post.author}
-          </p>
-          {/* Posts are Markdown files committed to this repo, so the HTML is trusted. */}
-          <div
-            className="post-body"
-            dangerouslySetInnerHTML={{ __html: post.html }}
-          />
-        </article>
-      </main>
+      <Seo title={post.title} description={post.summary} />
+      <Article
+        back={{ href: `/${locale}/blog`, label: t("back") }}
+        title={post.title}
+        byline={`${formatDate(post.date, locale)}, ${post.author}`}
+        html={post.html}
+      />
     </>
   );
 }

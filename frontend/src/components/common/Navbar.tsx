@@ -1,57 +1,107 @@
-"use client";
-
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { useMenuToggle } from "@/hooks/useMenuToggle";
-import MobileMenu from "./MobileMenu";
-import TypeWriter from "./TypeWriter";
-import LanguageToggle from "./LanguageToggle";
 import { useRouter } from "next/router";
-import { locales, type Locale } from "@/i18n/config";
+import { useLocale, useTranslations } from "next-intl";
+import { useMenuToggle } from "@/hooks/useMenuToggle";
+import { SmartLink } from "@/components/ui/links";
+import { DISCORD_URL } from "@/data/links";
+import MobileMenu from "./MobileMenu";
+import LanguageToggle from "./LanguageToggle";
+
+export interface NavItem {
+  href: string;
+  label: string;
+  current: boolean;
+}
+
+const MENU_ID = "mobile-menu";
 
 const Navbar: React.FC = () => {
+  const t = useTranslations("nav");
+  const locale = useLocale();
+  const { pathname } = useRouter();
   const { isOpen, toggleMenu, closeMenu } = useMenuToggle();
-  const router = useRouter();
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  // Extract locale from URL path (e.g., /fr -> fr, /en -> en)
-  const pathLocale = router.asPath.split("/")[1];
-  const locale = (
-    locales.includes(pathLocale as Locale) ? pathLocale : router.locale || "en"
-  ) as Locale;
+  const items: NavItem[] = (
+    [
+      ["projects", "/projects"],
+      ["research", "#research"],
+      ["team", "/team"],
+      ["reading", "#resources"],
+      ["meetings", "#meetings"],
+    ] as const
+  ).map(([key, path]) => ({
+    href: `/${locale}${path}`,
+    label: t(key),
+    current: pathname.startsWith(`/[locale]${path}`),
+  }));
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      closeMenu();
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen, closeMenu]);
 
   return (
-    <>
-      <nav className="bg-cream w-full py-5 px-5 md:px-8 flex justify-between items-center fixed top-0 left-0 z-50">
+    <div className="bg-sky">
+      <header className="flex items-center justify-between gap-6 px-gutter py-4">
         <Link
           href={`/${locale}`}
-          className="text-seth-coral font-medium text-2xl tracking-wide"
+          onClick={closeMenu}
+          className="inline-flex min-h-11 items-center text-2xl tracking-[-0.01em]"
         >
-          <TypeWriter
-            text="UdeM AI"
-            className="block mb-1"
-            tag="span"
-            speed={60}
-            typingCursor={"_"}
-            typingCursorPersistence={true}
-          />
+          UdeM AI
         </Link>
 
-        <div className="flex items-center gap-4">
-          <LanguageToggle variant="desktop" />
-          <button
-            onClick={toggleMenu}
-            className="h-8 w-8 rounded-full bg-seth-coral flex items-center justify-center"
-            aria-label="Open menu"
-            aria-haspopup="true"
-            aria-expanded={isOpen}
+        <nav aria-label={t("main")} className="hidden gap-7 nav:flex">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={item.current ? "page" : undefined}
+              className="inline-flex min-h-11 items-center underline-offset-[6px] hover:underline aria-[current]:underline"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
+          <SmartLink
+            href={DISCORD_URL}
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-lg bg-navy px-[18px] text-white transition-opacity hover:opacity-85 nav:inline-flex"
           >
-            <span className="sr-only">Menu</span>
+            {t("discord")}
+          </SmartLink>
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={toggleMenu}
+            aria-expanded={isOpen}
+            aria-controls={MENU_ID}
+            className="inline-flex min-h-11 items-center rounded-lg bg-navy px-4 text-white nav:hidden"
+          >
+            {t("menu")}
           </button>
         </div>
-      </nav>
+      </header>
 
-      <MobileMenu isOpen={isOpen} onClose={closeMenu} />
-    </>
+      {isOpen && (
+        <MobileMenu
+          id={MENU_ID}
+          label={t("menu")}
+          items={items}
+          onNavigate={closeMenu}
+        />
+      )}
+    </div>
   );
 };
 

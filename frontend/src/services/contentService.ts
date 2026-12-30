@@ -1,7 +1,14 @@
 import path from "path";
 import { marked } from "marked";
 import { getAllMarkdownFiles } from "@/lib/markdown";
-import { Post, PostMeta, ProjectItem, ResearchItem } from "@/types/content";
+import {
+  MeetingNote,
+  MeetingNoteMeta,
+  Post,
+  PostMeta,
+  ProjectItem,
+  ResearchItem,
+} from "@/types/content";
 
 // gray-matter parses unquoted YAML dates into Date objects, which Next cannot serialize.
 const toDateString = (value: unknown): string =>
@@ -32,19 +39,32 @@ export function getResearch(): ResearchItem[] {
     .sort(byDateDesc);
 }
 
-export function getProjects(): ProjectItem[] {
-  return load<Omit<ProjectItem, "slug">>("projects")
-    .map(({ data, content, slug }) => ({
+// A project is one file for both languages. title_fr and summary_fr are optional
+// and fall back to the English.
+type ProjectFrontmatter = Omit<ProjectItem, "slug"> & {
+  title_fr?: string;
+  summary_fr?: string;
+};
+
+export function getProjects(locale?: string): ProjectItem[] {
+  return load<ProjectFrontmatter>("projects")
+    .map(({ data: { title_fr, summary_fr, ...data }, content, slug }) => ({
       ...data,
       slug,
+      title: (locale === "fr" && title_fr) || data.title,
       members: data.members ?? [],
       tags: data.tags ?? [],
-      summary: data.summary || content.trim() || undefined,
+      summary:
+        (locale === "fr" && summary_fr) ||
+        data.summary ||
+        content.trim() ||
+        undefined,
     }))
     .map(dropUndefined)
     .sort((a, b) =>
       a.status === b.status
-        ? a.title.localeCompare(b.title)
+        ? (a.order ?? Infinity) - (b.order ?? Infinity) ||
+          a.title.localeCompare(b.title)
         : a.status === "active"
           ? -1
           : 1,
@@ -70,6 +90,31 @@ export function getPost(slug: string, locale?: string): Post | null {
   const post = loadPosts(locale).find(({ meta }) => meta.slug === slug);
   if (!post) return null;
   return { ...post.meta, html: marked.parse(post.content, { async: false }) };
+}
+
+function loadMeetingNotes() {
+  return load<{ title: string; type: string; startDateTime: unknown }>(
+    "activities",
+  )
+    .filter(({ data }) => data.type === "meeting-note")
+    .map(({ data, content, slug }) => ({
+      meta: { slug, title: data.title, date: toDateString(data.startDateTime) },
+      content,
+    }));
+}
+
+export function getMeetingNotes(): MeetingNoteMeta[] {
+  return loadMeetingNotes()
+    .map(({ meta }) => meta)
+    .sort(byDateDesc);
+}
+
+export function getMeetingNote(slug: string): MeetingNote | null {
+  const note = loadMeetingNotes().find(({ meta }) => meta.slug === slug);
+  if (!note) return null;
+  // The page already shows the title, so drop a leading "# Title" line.
+  const body = note.content.replace(/^\s*# .*\n/, "");
+  return { ...note.meta, html: marked.parse(body, { async: false }) };
 }
 
 // Next.js getStaticProps rejects `undefined` values.

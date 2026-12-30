@@ -1,22 +1,143 @@
 {
   "nav": {
-    "home": "Accueil",
-    "team": "Rencontrer l'équipe",
-    "activities": "Activités",
-    "resources": "Ressources",
+    "main": "Principale",
+    "menu": "Menu",
+    "otherLanguage": "English version",
+    "discord": "Rejoindre le Discord",
     "projects": "Projets",
-    "about": "À propos",
-    "blog": "Blogue",
-    "presentations": "Présentations",
-    "research": "Recherche"
+    "research": "Recherche",
+    "team": "Équipe",
+    "reading": "Lectures",
+    "meetings": "Rencontres"
   },
   "hero": {
-    "greeting": "Club Intelligence Artificielle de",
-    "location": "@ Université de Montréal"
+    "title": "Des articles d’IA le vendredi, des projets toute la semaine",
+    "description": "UdeM AI est le club étudiant d’intelligence artificielle de l’Université de Montréal. Passez à une rencontre ou joignez un groupe de recherche.",
+    "discord": "Rejoindre le Discord",
+    "projects": "Voir les projets",
+    "globe": "Un globe dessiné en caractères, avec l’Université de Montréal indiquée",
+    "when": "Tous les vendredis, 12 h 45 à 13 h 45",
+    "where": "Local AA-1207",
+    "changes": "Les changements de local ou d’heure sont annoncés sur Discord."
   },
-  "specialization": {
-    "title": "Passez à l'action avec l'IA.",
-    "description": "Ateliers pratiques. Projets cool. Mentors experts. Rejoignez-nous et développez vos compétences en IA."
+  "meetings": {
+    "title": "Rencontre manquée?",
+    "description": "Les notes et les diapos restent en ligne après chaque séance.",
+    "all": "Toutes les présentations",
+    "week": "{term}, semaine {week}",
+    "notes": "Notes de rencontre",
+    "slides": "Diapos, PDF",
+    "back": "Rencontres"
+  },
+  "terms": {
+    "winter": "Hiver {year}",
+    "summer": "Été {year}",
+    "fall": "Automne {year}"
+  },
+  "photos": {
+    "audience": "Des étudiants applaudissent dans un amphithéâtre lambrissé",
+    "friends": "Trois étudiants souriants lors d’un événement, dont une personne qui fait un signe de paix"
+  },
+  "groups": {
+    "title": "Cinq groupes de recherche et leurs responsables",
+    "safety": "Sécurité de l’IA",
+    "agents": "Agents IA",
+    "physicalAI": "IA physique",
+    "science": "IA pour la science",
+    "lifeSciences": "Sciences de la vie"
+  },
+  "duties": {
+    "academicRelations": "relations académiques",
+    "funding": "financement et commandites",
+    "marketing": "marketing"
+  },
+  "projects": {
+    "pageTitle": "Projets",
+    "homeTitle": "Ce que les groupes construisent",
+    "all": "Tous les projets par sujet",
+    "title": "{completed, plural, =0 {{total} projets en cours} other {{total} projets, dont {active} en cours}}",
+    "description": "Ce que nos groupes de recherche développent en ce moment.",
+    "filterLabel": "Filtrer par sujet",
+    "allFilter": "Tous",
+    "status": "État",
+    "active": "En cours",
+    "completed": "Terminé",
+    "lead": "Responsable",
+    "members": "Membres",
+    "topics": "Sujets",
+    "view": "Voir le projet",
+    "joinTitle": "Envie de participer à l’un d’eux?",
+    "joinDescription": "Venez à une rencontre du vendredi ou écrivez à la personne responsable sur Discord.",
+    "joinDiscord": "Rejoindre le Discord"
+  },
+  "resources": {
+    "title": "Article de la semaine",
+    "description": "Lisez-le avant de venir, ou venez simplement écouter.",
+    "read": "Lire sur arXiv",
+    "previous": "Articles précédents"
+  },
+  "blog": {
+    "title": "Blogue",
+    "description": "Nouvelles, comptes rendus et notes de lecture d’UdeM AI.",
+    "empty": "Aucun article pour le moment.",
+    "back": "Tous les articles",
+    "latest": "Sur le blogue, {date}",
+    "read": "Lire l’article"
+  },
+  "joinUs": {
+    "title": "Trois façons d’embarquer",
+    "photo": "Un groupe d’étudiants devant un immeuble vitré au crépuscule, deux d’entre eux tiennent des boîtes de beignes",
+    "discord": "Rejoindre le Discord",
+    "active": {
+      "title": "Devenir membre",
+      "description": "Ateliers, projets, mentorat et soirées pizza."
+    },
+    "executive": {
+      "title": "Aider à organiser",
+      "description": "Diriger et organiser les événements, ateliers et activités."
+    },
+    "collab": {
+      "title": "Collaborer",
+      "description": "Co-organiser un événement ou soutenir le club comme partenaire ou commanditaire."
+    }
+  },
+  "footer": {
+    "tagline": "Club étudiant de l’Université de Montréal"
+  },
+  "members": {
+    "pageTitle": "Équipe",
+    "title": "Les gens derrière le club, 2026-27",
+    "description": "Écrivez-leur sur Discord.",
+    "coPresident": "Coprésidence",
+    "leadResearcher": "Responsable de recherche",
+    "activeTitle": "Membres actifs",
+    "advisorsTitle": "Conseillers",
+    "onLinkedIn": "{name} sur LinkedIn",
+    "onGitHub": "{name} sur GitHub",
+    "metaDescription": "Coprésidence, responsables de recherche, membres actifs et conseillers d’UdeM AI."
+  },
+  "research": {
+    "title": "Recherche",
+    "description": "Articles et résultats de compétitions de recherche des membres d’UdeM AI.",
+    "empty": "Premiers articles et résultats de compétitions au T1 2027",
+    "all": "Toute la recherche",
+    "paper": "Article",
+    "competition": "Compétition",
+    "read": "Lire"
+  },
+  "presentations": {
+    "title": "Présentations",
+    "description": "Les diapositives de nos ateliers et événements hebdomadaires.",
+    "week": "Semaine {week}",
+    "open": "Ouvrir",
+    "download": "Télécharger",
+    "preview": "Aperçu de {title}"
+  },
+  "about": {
+    "title": "À propos de nous",
+    "description1": "Nous sommes UdeM AI, une communauté dédiée à l'exploration de sujets spécifiques et avancés en Intelligence Artificielle.",
+    "description2": "Suivez-nous",
+    "linkedin": "LinkedIn"
   },
   "activities": {
     "title": "Vous voulez savoir ce que nous faisons?",
@@ -24,131 +145,8 @@
     "noActivities": "Aucune activité disponible",
     "noActivitiesMessage": "Revenez bientôt pour découvrir nos prochaines activités et ateliers."
   },
-  "joinUs": {
-    "title": "Créons quelque chose d'incroyable ensemble.",
-    "subtitle": "Trois façons de nous rejoindre.",
-    "executive": {
-      "title": "Membre exécutif",
-      "description": "Aidez-nous à diriger et organiser des événements, des ateliers et des activités du club. Nous cherchons toujours de nouveaux exécutifs pour rejoindre l'équipe.",
-      "cta": "Voir les postes"
-    },
-    "active": {
-      "title": "Membre actif",
-      "description": "Rejoignez nos ateliers, cours et projets. Accédez à des avantages comme le soutien de mentors, les soirées pizza, le réseautage, et les opportunités d'emploi et de conférences.",
-      "cta": "Rejoignez notre serveur Discord"
-    },
-    "collab": {
-      "title": "Collaborez avec nous",
-      "description": "Nous sommes ouverts aux collaborations avec d'autres clubs, sponsors et partenaires. Que ce soit pour co-organiser un événement ou fournir du soutien, nous aimerions avoir de vos nouvelles.",
-      "cta": "Envoyez-nous un courriel"
-    }
-  },
-  "contact": {
-    "email": "anas.el-ghoudane@umontreal.ca",
-    "copyright": "© UdeM AI"
-  },
-  "members": {
-    "title": "Notre Équipe",
-    "subtitle": "Rencontrez les personnes derrière UdeM AI",
-    "president": "Président",
-    "vicePresident": "Vice-Président",
-    "vpLogistics": "VP - Logistique",
-    "vpExternalComms": "VP - Communications Externes",
-    "vpResearch": "VP - Recherche (Distillation de Papiers)",
-    "projectCoordinator": "Coordonnatrice de projet",
-    "videoGameCoordinator": "Coordonnateur de Jeux Vidéo",
-    "generalMembersTitle": "Membres actifs",
-    "generalMembersSubtitle": "Membres actifs contribuant au club",
-    "advisorsTitle": "Conseillers",
-    "advisorsSubtitle": "Orientation et mentorat",
-    "coPresident": "Co-Président",
-    "leadSafety": "Responsable de recherche, sécurité de l’IA",
-    "leadAgents": "Responsable de recherche, agents IA",
-    "leadPhysicalAI": "Responsable de recherche, IA physique",
-    "leadAI4Science": "Responsable de recherche, IA pour la science",
-    "leadLifeSciences": "Responsable de recherche, sciences de la vie",
-    "marketing": "Marketing",
-    "academicRelations": "Relations académiques",
-    "fundingRelations": "Relations externes (financement)"
-  },
-  "social": {
-    "email": "COURRIEL",
-    "instagram": "IG",
-    "discord": "DISCORD",
-    "linkedin": "LINKEDIN"
-  },
-  "common": {
-    "loading": "Chargement...",
-    "error": "Une erreur s'est produite",
-    "redirecting": "Redirection vers {page}...",
-    "backToHome": "Retour à l'accueil"
-  },
-  "blog": {
-    "title": "Blogue",
-    "description": "Nouvelles, comptes rendus et notes de lecture d’UdeM AI.",
-    "empty": "Aucun article pour le moment.",
-    "back": "Tous les articles",
-    "seeAll": "Tous les articles →"
-  },
-  "resources": {
-    "redirecting": "Redirection vers les ressources...",
-    "message": "Nous mettons en place nos ressources. Revenez bientôt!",
-    "clickHere": "Cliquez ici si vous n'êtes pas redirigé automatiquement",
-    "title": "Matériel Hebdomadaire / Ressources",
-    "paperTitle": "Papier de la semaine",
-    "paperName": "The Universal Weight Subspace Hypothesis",
-    "authors": "Gao et al. (2025)",
-    "readMore": "Lire la suite",
-    "archiveTitle": "Papiers précédents",
-    "paper1Title": "A Reduction of Imitation Learning (DAgger)",
-    "paper1Authors": "Ross et al. (2011)",
-    "paper2Title": "A Few Useful Things to Know About Machine Learning",
-    "paper2Authors": "Pedro Domingos (2012)",
-    "paper3Title": "Attention Is All You Need",
-    "paper3Authors": "Vaswani et al. (2017)"
-  },
-  "projects": {
-    "title": "Nos projets",
-    "description": "Ce que nos groupes de recherche développent en ce moment.",
-    "seeAll": "Tous les projets →",
-    "active": "En cours",
-    "completed": "Terminé",
-    "lead": "Responsable",
-    "members": "Membres",
-    "view": "Voir le projet"
-  },
-  "about": {
-    "title": "À propos de nous",
-    "description1": "Nous sommes UdeM AI, une communauté dédiée à l'exploration de sujets spécifiques et avancés en Intelligence Artificielle.",
-    "description2": "Suivez nos dernières mises à jour :",
-    "linkedin": "Visitez notre page LinkedIn",
-    "instagram": "Suivez-nous sur Instagram",
-    "discord": "Rejoignez notre serveur Discord",
-    "contactTitle": "Nous contacter",
-    "contactMessage": "Pour toute demande, collaboration ou question concernant le club, n'hésitez pas à nous contacter :"
-  },
-  "events": {
-    "title": "Événements à venir",
-    "meeting": "Réunion Hebdomadaire (Vendredis 12h45-13h45)",
-    "location": "Consultez Discord",
-    "noEvents": "Aucun événement prévu pour ce jour.",
-    "allEvents": "Tous les événements à venir"
-  },
-  "presentations": {
-    "title": "Présentations",
-    "description": "Téléchargez les diapositives de nos ateliers et événements hebdomadaires.",
-    "noPresentations": "Aucune présentation disponible pour ce semestre pour le moment.",
-    "open": "Ouvrir",
-    "viewing": "En cours",
-    "selectPresentation": "Sélectionnez une présentation à visualiser"
-  },
-  "research": {
-    "title": "Notre recherche",
-    "description": "Articles et résultats de compétitions de recherche des membres d’UdeM AI.",
-    "empty": "À venir au T1 2027.",
-    "seeAll": "Toute la recherche →",
-    "paper": "Article",
-    "competition": "Compétition",
-    "read": "Lire"
+  "specialization": {
+    "title": "Passez à l'action avec l'IA.",
+    "description": "Ateliers pratiques. Projets cool. Mentors experts. Rejoignez-nous et développez vos compétences en IA."
   }
 }

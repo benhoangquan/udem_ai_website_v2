@@ -1,8 +1,8 @@
 import "@/styles/globals.css";
-import "@/styles/calendar.css";
 import type { AppProps } from "next/app";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/common/Navbar";
+import Footer from "@/components/common/Footer";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { IntlProvider } from "next-intl";
@@ -17,16 +17,19 @@ const staticMessages: Record<Locale, typeof enMessages> = {
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
 
-  // Extract locale from URL path (e.g., /fr -> fr, /en -> en)
-  // With localePrefix: 'always', the path will always start with /en or /fr
-  const pathLocale = router.asPath.split("/")[1];
-  const locale = (
-    locales.includes(pathLocale as Locale)
-      ? pathLocale
-      : router.locale || router.defaultLocale || "en"
-  ) as Locale;
+  // Every page lives under /[locale]. The 404 page does not, so it reads the
+  // first path segment instead, without any "#section" or "?query" after it.
+  const segment = router.query.locale ?? router.asPath.split(/[/?#]/)[1];
+  const locale: Locale =
+    locales.find((candidate) => candidate === segment) ?? "en";
 
   const messages = pageProps.messages ?? staticMessages[locale];
+
+  // The server sets <html lang>; keep it right when the language changes
+  // without a page load.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   useEffect(() => {
     // Add smooth scrolling for internal hash links
@@ -75,9 +78,16 @@ export default function App({ Component, pageProps }: AppProps) {
   }, [router.asPath]);
 
   return (
-    <IntlProvider messages={messages} locale={locale}>
+    <IntlProvider
+      messages={messages}
+      locale={locale}
+      timeZone="America/Toronto"
+    >
       <Navbar />
-      <Component {...pageProps} />
+      <main>
+        <Component {...pageProps} />
+      </main>
+      <Footer />
       <SpeedInsights />
     </IntlProvider>
   );

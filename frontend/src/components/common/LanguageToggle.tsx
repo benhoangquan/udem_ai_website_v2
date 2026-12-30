@@ -1,74 +1,26 @@
-"use client";
-
 import React from "react";
+import Link from "next/link";
 import { useRouter } from "next/router";
-import { locales, type Locale } from "@/i18n/config";
+import { useLocale, useTranslations } from "next-intl";
 
-interface LanguageToggleProps {
-  className?: string;
-  variant?: "desktop" | "mobile";
-}
+/** Links to the same page in the other language. */
+const LanguageToggle: React.FC = () => {
+  const t = useTranslations("nav");
+  const { asPath } = useRouter();
+  const other = useLocale() === "fr" ? "en" : "fr";
 
-const LanguageToggle: React.FC<LanguageToggleProps> = ({
-  className = "",
-  variant = "desktop",
-}) => {
-  const router = useRouter();
-  const { asPath } = router;
-
-  // Extract locale from URL path (e.g., /fr -> fr, /en -> en)
-  const pathLocale = asPath.split("/")[1];
-  const currentLocale = (
-    locales.includes(pathLocale as Locale)
-      ? pathLocale
-      : router.locale || router.defaultLocale || "en"
-  ) as Locale;
-
-  const otherLocale: Locale =
-    (locales.find((locale) => locale !== currentLocale) as Locale) ?? "en";
-
-  // Replace the locale in the current path
-  // asPath will be like /en, /fr, /en/resources, etc.
-  let newPath = asPath;
-
-  // Replace current locale with other locale in the path
-  if (asPath.startsWith(`/${currentLocale}/`)) {
-    newPath = asPath.replace(`/${currentLocale}/`, `/${otherLocale}/`);
-  } else if (asPath.startsWith(`/${currentLocale}`)) {
-    newPath = asPath.replace(`/${currentLocale}`, `/${otherLocale}`);
-  } else {
-    // Fallback: prepend locale if not present
-    newPath = `/${otherLocale}${asPath === "/" ? "" : asPath}`;
-  }
-
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    // Navigate to the new path with the other locale
-    router.push(newPath);
-  };
-
-  const label = currentLocale === "en" ? "FR" : "EN";
-
-  if (variant === "mobile") {
-    return (
-      <div className={`flex items-center gap-2 ${className}`}>
-        <button
-          onClick={handleClick}
-          className="text-white hover:opacity-80 transition-opacity text-sm md:text-base uppercase"
-        >
-          {label}
-        </button>
-      </div>
-    );
-  }
+  // With localePrefix "always", every path starts with /en or /fr.
+  const path = asPath.replace(/^\/(en|fr)(?=[/?#]|$)/, "").replace(/^\/$/, "");
 
   return (
-    <button
-      onClick={handleClick}
-      className={`text-seth-coral hover:opacity-80 transition-opacity text-sm font-medium ${className}`}
+    <Link
+      href={`/${other}${path}`}
+      hrefLang={other}
+      aria-label={t("otherLanguage")}
+      className="inline-flex min-h-11 min-w-11 items-center justify-center uppercase hover:underline hover:underline-offset-[6px]"
     >
-      {label}
-    </button>
+      {other}
+    </Link>
   );
 };
 

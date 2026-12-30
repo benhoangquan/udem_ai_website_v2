@@ -1,83 +1,48 @@
-"use client";
-
 import React from "react";
-import Link from "next/link";
-import TypeWriter from "../common/TypeWriter";
-import AnimatedText from "@/components/common/AnimatedText";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/router";
+import { TextLink } from "@/components/ui/links";
+import { CLUB_EMAIL, DISCORD_URL } from "@/data/links";
 
 const JoinUsSection: React.FC = () => {
   const t = useTranslations("joinUs");
-  const router = useRouter();
-  const locale = router.locale || "en";
+  const email = { href: `mailto:${CLUB_EMAIL}`, label: CLUB_EMAIL };
+  const ways = [
+    { key: "active", href: DISCORD_URL, label: t("discord") },
+    { key: "executive", ...email },
+    { key: "collab", ...email },
+  ] as const;
 
   return (
-    <div className="bg-cream py-16 md:py-24">
-      <div className="container mx-auto px-6 max-w-5xl">
-        <AnimatedText
-          text={t("title")}
-          className="seth-heading mb-8 transition-colors duration-500"
-        />
-
-        <TypeWriter
-          text={t("subtitle")}
-          className="seth-heading-2 text-seth-coral/50 mb-16"
-          tag="p"
-          speed={60}
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-center">
-          {/* Executive Member Card */}
-          <div className="border border-seth-coral/30 p-8 md:p-10 rounded-lg flex flex-col">
-            <h3 className="text-seth-coral text-3xl md:text-4xl mb-6">
-              {t("executive.title")}
-            </h3>
-            <p className="text-seth-coral mb-8 flex-grow">
-              {t("executive.description")}
-            </p>
-            <Link
-              href={`/${locale}/opportunity`}
-              className="bg-seth-coral text-white py-3 px-6 rounded-full inline-block w-max text-center hover:bg-seth-coral/90 transition-colors"
+    <section
+      id="join"
+      className="flex flex-wrap border-b border-navy/30 bg-sky"
+    >
+      <Image
+        src="/images/home/group.jpg"
+        alt={t("photo")}
+        width={1800}
+        height={1350}
+        className="min-h-[clamp(300px,46vw,660px)] w-0 min-w-[min(100%,320px)] flex-[3_1_480px] object-cover object-[50%_70%]"
+      />
+      <div className="flex min-w-0 flex-[2_1_380px] flex-col justify-center gap-7 px-gutter py-[clamp(48px,5vw,80px)]">
+        <h2 className="font-pixel text-section">{t("title")}</h2>
+        <div>
+          {ways.map((way) => (
+            <div
+              key={way.key}
+              className="flex flex-col items-start gap-1 border-t border-navy/30 py-5"
             >
-              {t("executive.cta")}
-            </Link>
-          </div>
-
-          {/* Active Member Card */}
-          <div className="border border-seth-coral/30 p-8 md:p-10 rounded-lg flex flex-col">
-            <h3 className="text-seth-coral text-3xl md:text-4xl mb-6">
-              {t("active.title")}
-            </h3>
-            <p className="text-seth-coral mb-8 flex-grow">
-              {t("active.description")}
-            </p>
-            <Link
-              href="https://discord.gg/2Ttnw8p2Hy"
-              className="bg-seth-coral text-white py-3 px-6 rounded-full inline-block w-max text-center hover:bg-seth-coral/90 transition-colors"
-            >
-              {t("active.cta")}
-            </Link>
-          </div>
-
-          {/* Collaborate With Us Card */}
-          <div className="border border-seth-coral/30 p-8 md:p-10 rounded-lg flex flex-col">
-            <h3 className="text-seth-coral text-3xl md:text-4xl mb-6">
-              {t("collab.title")}
-            </h3>
-            <p className="text-seth-coral mb-8 flex-grow">
-              {t("collab.description")}
-            </p>
-            <Link
-              href="mailto:hey@udemai.ca"
-              className="bg-seth-coral text-white py-3 px-6 rounded-full inline-block w-max text-center hover:bg-seth-coral/90 transition-colors"
-            >
-              {t("collab.cta")}
-            </Link>
-          </div>
+              <h3 className="text-2xl leading-tight">
+                {t(`${way.key}.title`)}
+              </h3>
+              <p>{t(`${way.key}.description`)}</p>
+              <TextLink href={way.href}>{way.label}</TextLink>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
