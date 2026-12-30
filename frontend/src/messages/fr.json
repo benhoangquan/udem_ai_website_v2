@@ -137,11 +137,7 @@
     "title": "À propos de nous",
     "description1": "Nous sommes UdeM AI, une communauté dédiée à l'exploration de sujets spécifiques et avancés en Intelligence Artificielle.",
     "description2": "Suivez-nous",
-    "linkedin": "LinkedIn",
-    "instagram": "Instagram",
-    "discord": "Discord",
-    "contactTitle": "Nous contacter",
-    "contactMessage": "Pour toute demande, collaboration ou question concernant le club, n'hésitez pas à nous contacter :"
+    "linkedin": "LinkedIn"
   },
   "activities": {
     "title": "Vous voulez savoir ce que nous faisons?",

@@ -12,6 +12,12 @@ const nextConfig = {
       destination: "/:locale/team",
       permanent: false,
     },
+    // The about page was removed. Its links are in the footer.
+    {
+      source: "/:locale(en|fr)/about",
+      destination: "/:locale",
+      permanent: false,
+    },
   ],
   images: {
     unoptimized: true,
