@@ -1,81 +1,45 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  darkMode: ["class"],
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        "seth-coral": "hsl(var(--seth-coral))",
-        cream: "hsl(var(--cream))",
-        "off-white": "hsl(var(--off-white))",
-        "dark-gray": "hsl(var(--dark-gray))",
-        chart: {
-          "1": "hsl(var(--chart-1))",
-          "2": "hsl(var(--chart-2))",
-          "3": "hsl(var(--chart-3))",
-          "4": "hsl(var(--chart-4))",
-          "5": "hsl(var(--chart-5))",
-        },
+        sky: "#6F9BFF", // main blue
+        navy: "#0A1A33", // text and dark bands
+        lemon: "#FFF6C2", // paper section, hovered rows
+        marker: "#FFE869", // the pin on the globe
+        slate: "#4A5A75", // secondary text on white and lemon
+        mist: "#C9D8EE", // secondary text on navy
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+      fontFamily: {
+        serif: ["Times New Roman", "Times", "serif"], // the paper preview
+        sans: ["Apfel Grotezk", "Helvetica Neue", "Arial", "sans-serif"],
+        // Quoted, because an unquoted CSS font name cannot contain "10".
+        pixel: ["'Jersey 10'", "Apfel Grotezk", "Arial", "sans-serif"],
       },
-      container: {
-        center: true,
-        padding: {
-          DEFAULT: "1rem",
-          sm: "2rem",
-          lg: "4rem",
-          xl: "5rem",
-          "2xl": "6rem",
-        },
-        screens: {
-          sm: "640px",
-          md: "768px",
-          lg: "1024px",
-          xl: "1280px",
-          "2xl": "1536px",
-        },
+      fontSize: {
+        // Page and section titles, set in font-pixel.
+        page: [
+          "clamp(44px, max(7.56vw, min(14vw, 53px)), 110px)",
+          { lineHeight: "0.84" },
+        ],
+        section: ["clamp(43px, 5.28vw, 72px)", { lineHeight: "0.84" }],
+        // Names of people, groups, projects and posts.
+        name: [
+          "clamp(34px, 4.4vw, 60px)",
+          { lineHeight: "1.04", letterSpacing: "-0.02em" },
+        ],
+      },
+      spacing: {
+        gutter: "clamp(20px, 4.5vw, 64px)",
+        section: "clamp(64px, 8vw, 120px)",
+      },
+      screens: {
+        nav: "960px", // the full navigation fits from here
       },
     },
   },

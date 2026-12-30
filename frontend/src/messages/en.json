@@ -1,22 +1,149 @@
 {
   "nav": {
-    "home": "Home",
-    "team": "Meet the Team",
-    "activities": "Activities",
-    "resources": "Resources",
+    "main": "Main",
+    "menu": "Menu",
+    "otherLanguage": "Version française",
+    "discord": "Join on Discord",
     "projects": "Projects",
-    "about": "About",
-    "blog": "Blog",
-    "presentations": "Presentations",
-    "research": "Research"
+    "research": "Research",
+    "team": "Team",
+    "reading": "Reading",
+    "meetings": "Meetings",
+    "blog": "Blog"
   },
   "hero": {
-    "greeting": "Artificial Intelligence Club of",
-    "location": "@ University of Montreal"
+    "title": "Read AI papers on Friday, build with them all week",
+    "description": "UdeM AI is the student artificial intelligence club at Université de Montréal. Drop in on a weekly meeting or join a research group.",
+    "discord": "Join on Discord",
+    "projects": "See the projects",
+    "globe": "A globe drawn in text characters, with Université de Montréal marked on it",
+    "when": "Every Friday, 12:45 to 13:45",
+    "where": "Room AA-1207",
+    "changes": "Weekly paper presentation. Room and time changes are posted on Discord."
   },
-  "specialization": {
-    "title": "Get Real with AI.",
-    "description": "Hands-on workshops. Cool projects. Expert mentors. Join us and level up your AI skills."
+  "meetings": {
+    "title": "Missed a meeting?",
+    "description": "Notes and slides stay online after each session.",
+    "all": "All presentations",
+    "week": "{term}, week {week}",
+    "notes": "Meeting notes",
+    "slides": "Slides, PDF",
+    "back": "Meetings"
+  },
+  "terms": {
+    "winter": "Winter {year}",
+    "summer": "Summer {year}",
+    "fall": "Fall {year}"
+  },
+  "photos": {
+    "audience": "Students applauding in a wood-panelled lecture hall",
+    "friends": "Three students smiling at an event, one making a peace sign"
+  },
+  "groups": {
+    "title": "Five research groups and who leads them",
+    "safety": "AI safety",
+    "agents": "AI agents",
+    "physicalAI": "Physical AI",
+    "science": "AI for science",
+    "lifeSciences": "Life sciences"
+  },
+  "duties": {
+    "academicRelations": "academic relations",
+    "funding": "funding and sponsorship",
+    "marketing": "marketing"
+  },
+  "projects": {
+    "pageTitle": "Projects",
+    "homeTitle": "What the groups are building",
+    "all": "All projects by topic",
+    "title": "{completed, plural, =0 {{total} projects under way} other {{total} projects, {active} of them under way}}",
+    "description": "What our research groups are building right now.",
+    "filterLabel": "Filter by topic",
+    "allFilter": "All",
+    "status": "Status",
+    "active": "In progress",
+    "completed": "Completed",
+    "lead": "Lead",
+    "leadCompleted": "{lead} (completed)",
+    "members": "Members",
+    "topics": "Topics",
+    "view": "View project",
+    "joinTitle": "Want to work on one of these?",
+    "joinDescription": "Come to a Friday meeting or write to the group lead on Discord.",
+    "joinDiscord": "Join on Discord"
+  },
+  "resources": {
+    "title": "Paper of the week",
+    "description": "{authors}, {year}. Read it before you come, or just show up and follow along.",
+    "read": "Read on arXiv",
+    "previous": "Previous papers"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "News, write-ups and paper notes from UdeM AI.",
+    "empty": "No posts yet.",
+    "back": "All posts",
+    "latest": "On the blog, {date}",
+    "read": "Read the post"
+  },
+  "joinUs": {
+    "title": "Three ways in",
+    "photo": "A group of students outside a glass building at dusk, two of them holding boxes of doughnuts",
+    "discord": "Join on Discord",
+    "active": {
+      "title": "Come as a member",
+      "description": "Workshops, projects, mentor support and pizza nights."
+    },
+    "executive": {
+      "title": "Help run the club",
+      "description": "Lead and organize events, workshops and activities."
+    },
+    "collab": {
+      "title": "Collaborate",
+      "description": "Co-host an event or support the club as a partner or sponsor."
+    }
+  },
+  "footer": {
+    "tagline": "Student club at Université de Montréal",
+    "about": "About"
+  },
+  "members": {
+    "pageTitle": "Team",
+    "title": "The students who run it, 2026-27",
+    "description": "Three co-presidents and a lead for each research group. Write to any of them on Discord.",
+    "coPresident": "Co-president",
+    "leadResearcher": "Lead researcher",
+    "activeTitle": "Active members",
+    "advisorsTitle": "Advisors",
+    "onLinkedIn": "{name} on LinkedIn",
+    "onGitHub": "{name} on GitHub"
+  },
+  "research": {
+    "title": "Research",
+    "description": "Papers and research competition results from UdeM AI members.",
+    "empty": "First papers and competition results in Q1 2027",
+    "all": "All research",
+    "paper": "Paper",
+    "competition": "Competition",
+    "read": "Read"
+  },
+  "presentations": {
+    "title": "Presentations",
+    "description": "Slides from our weekly workshops and events.",
+    "week": "Week {week}",
+    "open": "Open",
+    "download": "Download",
+    "preview": "Preview of {title}"
+  },
+  "about": {
+    "title": "About us",
+    "description1": "We are UdeM AI, a community dedicated to exploring specific and advanced topics in Artificial Intelligence.",
+    "description2": "Follow along",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "discord": "Discord",
+    "contactTitle": "Contact us",
+    "contactMessage": "For any inquiries, collaborations, or questions about the club, feel free to reach out:"
   },
   "activities": {
     "title": "Want to know what we're up to?",
@@ -24,131 +151,8 @@
     "noActivities": "No Activities Available",
     "noActivitiesMessage": "Please check back soon for upcoming activities and workshops."
   },
-  "joinUs": {
-    "title": "Let's create something incredible together.",
-    "subtitle": "Three ways to join us.",
-    "executive": {
-      "title": "Executive Member",
-      "description": "Help us lead and organize events, workshops, and club activities. We're always looking for new executives to join the team.",
-      "cta": "See openings"
-    },
-    "active": {
-      "title": "Active Member",
-      "description": "Join our workshops, classes, and projects. Get access to perks like mentor support, pizza nights, networking, job and conference opportunities.",
-      "cta": "Join our Discord server"
-    },
-    "collab": {
-      "title": "Collab With Us",
-      "description": "We're open to collaborations with other clubs, sponsors, and partners. Whether it's co-hosting an event or providing support, we'd love to hear from you.",
-      "cta": "Send us an email"
-    }
-  },
-  "contact": {
-    "email": "anas.el-ghoudane@umontreal.ca",
-    "copyright": "© UdeM AI"
-  },
-  "members": {
-    "title": "Our Team",
-    "subtitle": "Meet the people behind UdeM AI",
-    "president": "President",
-    "vicePresident": "Vice-President",
-    "vpLogistics": "VP - Logistics",
-    "vpExternalComms": "VP - External Communications",
-    "vpResearch": "VP - Research (Paper Distillation)",
-    "projectCoordinator": "Project Coordinator",
-    "videoGameCoordinator": "Video Game Coordinator",
-    "generalMembersTitle": "Active Members",
-    "generalMembersSubtitle": "Active members contributing to the club",
-    "advisorsTitle": "Advisors",
-    "advisorsSubtitle": "Guidance and mentorship",
-    "coPresident": "Co-President",
-    "leadSafety": "Lead Researcher, AI Safety",
-    "leadAgents": "Lead Researcher, AI Agents",
-    "leadPhysicalAI": "Lead Researcher, Physical AI",
-    "leadAI4Science": "Lead Researcher, AI for Science",
-    "leadLifeSciences": "Lead Researcher, Life Sciences",
-    "marketing": "Marketing",
-    "academicRelations": "Academic Relations",
-    "fundingRelations": "External Relations (Funding)"
-  },
-  "social": {
-    "email": "EMAIL",
-    "instagram": "IG",
-    "discord": "DISCORD",
-    "linkedin": "LINKEDIN"
-  },
-  "common": {
-    "loading": "Loading...",
-    "error": "An error occurred",
-    "redirecting": "Redirecting to {page}...",
-    "backToHome": "Back to Home"
-  },
-  "blog": {
-    "title": "Blog",
-    "description": "News, write-ups and paper notes from UdeM AI.",
-    "empty": "No posts yet.",
-    "back": "All posts",
-    "seeAll": "All posts →"
-  },
-  "resources": {
-    "redirecting": "Redirecting to Resources...",
-    "message": "We're setting up our resources. Check back soon!",
-    "clickHere": "Click here if you are not redirected automatically",
-    "title": "Weekly Material / Resources",
-    "paperTitle": "Paper of the Week",
-    "paperName": "The Universal Weight Subspace Hypothesis",
-    "authors": "Gao et al. (2025)",
-    "readMore": "Read More",
-    "archiveTitle": "Previous Papers",
-    "paper1Title": "A Reduction of Imitation Learning (DAgger)",
-    "paper1Authors": "Ross et al. (2011)",
-    "paper2Title": "A Few Useful Things to Know About Machine Learning",
-    "paper2Authors": "Pedro Domingos (2012)",
-    "paper3Title": "Attention Is All You Need",
-    "paper3Authors": "Vaswani et al. (2017)"
-  },
-  "projects": {
-    "title": "Our Projects",
-    "description": "What our research groups are building right now.",
-    "seeAll": "All projects →",
-    "active": "In progress",
-    "completed": "Completed",
-    "lead": "Lead",
-    "members": "Members",
-    "view": "View project"
-  },
-  "about": {
-    "title": "About Us",
-    "description1": "We are UdeM AI, a community dedicated to exploring specific and advanced topics in Artificial Intelligence.",
-    "description2": "Follow our latest updates:",
-    "linkedin": "Visit our LinkedIn Page",
-    "instagram": "Follow us on Instagram",
-    "discord": "Join our Discord Server",
-    "contactTitle": "Contact Us",
-    "contactMessage": "For any inquiries, collaborations, or questions about the club, feel free to reach out:"
-  },
-  "events": {
-    "title": "Upcoming Events",
-    "meeting": "Weekly Meeting (Fridays 12:45-13:45)",
-    "location": "Check out Discord",
-    "noEvents": "No events scheduled for this day.",
-    "allEvents": "All Upcoming"
-  },
-  "presentations": {
-    "title": "Presentations",
-    "description": "Download slides from our weekly workshops and events.",
-    "noPresentations": "No presentations available for this semester yet.",
-    "open": "Open",
-    "viewing": "Viewing",
-    "selectPresentation": "Select a presentation to view"
-  },
-  "research": {
-    "title": "Our Research",
-    "description": "Papers and research competition results from UdeM AI members.",
-    "empty": "Coming in Q1 2027.",
-    "seeAll": "All research →",
-    "paper": "Paper",
-    "competition": "Competition",
-    "read": "Read"
+  "specialization": {
+    "title": "Get Real with AI.",
+    "description": "Hands-on workshops. Cool projects. Expert mentors. Join us and level up your AI skills."
   }
 }

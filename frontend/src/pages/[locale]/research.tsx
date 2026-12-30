@@ -1,10 +1,13 @@
-import Head from "next/head";
 import { GetStaticProps, GetStaticPaths } from "next";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { locales } from "@/i18n/config";
 import { getResearch } from "@/services/contentService";
-import { ResearchCard } from "@/components/research/Cards";
 import { ResearchItem } from "@/types/content";
+import { formatDate } from "@/lib/format";
+import { TextLink } from "@/components/ui/links";
+import ResearchGroupsSection from "@/components/main/ResearchGroupsSection";
+import PageHero from "@/components/ui/PageHero";
+import Seo from "@/components/ui/Seo";
 
 export default function ResearchPage({
   research,
@@ -12,28 +15,42 @@ export default function ResearchPage({
   research: ResearchItem[];
 }) {
   const t = useTranslations("research");
+  const locale = useLocale();
 
   return (
     <>
-      <Head>
-        <title>{`${t("title")} | UdeM AI`}</title>
-        <meta name="description" content={t("description")} />
-      </Head>
-      <main className="min-h-screen bg-cream pt-24 text-seth-coral">
-        <div className="container mx-auto px-6 max-w-4xl py-16">
-          <h1 className="text-5xl font-bold mb-4">{t("title")}</h1>
-          <p className="text-xl text-seth-coral/80 mb-12">{t("description")}</p>
-          {research.length === 0 ? (
-            <p className="text-2xl italic text-gray-600">{t("empty")}</p>
-          ) : (
-            <div className="grid gap-6">
-              {research.map((item) => (
-                <ResearchCard key={item.slug} item={item} />
-              ))}
-            </div>
-          )}
+      <Seo title={t("title")} description={t("description")} />
+      <PageHero title={t("title")} description={t("description")} />
+      {research.length > 0 && (
+        <div className="divide-y divide-navy/20 px-gutter py-section">
+          {research.map((item) => (
+            <article
+              key={item.slug}
+              className="flex flex-wrap gap-x-12 gap-y-4 py-[clamp(32px,4vw,56px)] first:pt-0 last:pb-0"
+            >
+              <div className="flex min-w-0 flex-[3_1_380px] flex-col items-start gap-4">
+                <h2 className="text-name">{item.title}</h2>
+                {item.summary && (
+                  <p className="max-w-[600px] text-xl leading-[1.45]">
+                    {item.summary}
+                  </p>
+                )}
+                {item.link && <TextLink href={item.link}>{t("read")}</TextLink>}
+              </div>
+              <div className="flex min-w-0 flex-[2_1_320px] flex-col gap-2 pt-3">
+                <p>
+                  {[t(item.kind), item.venue, item.result]
+                    .filter(Boolean)
+                    .join(", ")}
+                </p>
+                <p>{item.authors.join(", ")}</p>
+                <p className="text-slate">{formatDate(item.date, locale)}</p>
+              </div>
+            </article>
+          ))}
         </div>
-      </main>
+      )}
+      <ResearchGroupsSection aside={research.length === 0 && t("empty")} />
     </>
   );
 }

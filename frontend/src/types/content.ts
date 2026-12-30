@@ -15,6 +15,7 @@ export interface ProjectItem {
   slug: string;
   title: string;
   status: "active" | "completed";
+  order?: number; // position in its status group; projects without one come last
   lead: string;
   members: string[];
   tags: string[];
@@ -31,5 +32,15 @@ export interface PostMeta {
 }
 
 export interface Post extends PostMeta {
+  html: string;
+}
+
+export interface MeetingNoteMeta {
+  slug: string;
+  title: string;
+  date: string;
+}
+
+export interface MeetingNote extends MeetingNoteMeta {
   html: string;
 }

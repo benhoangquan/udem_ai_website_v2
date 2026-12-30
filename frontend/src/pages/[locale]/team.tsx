@@ -1,227 +1,112 @@
 import React from "react";
-import Head from "next/head";
+import Image from "next/image";
 import { GetStaticProps, GetStaticPaths } from "next";
-import { locales } from "@/i18n/config";
 import { useTranslations } from "next-intl";
-import { Linkedin, Github } from "lucide-react";
+import { locales } from "@/i18n/config";
+import { activeMembers, advisors, teamMembers } from "@/data/team";
+import { ArrowUpRight } from "@/components/ui/icons";
+import { SmartLink } from "@/components/ui/links";
+import Seo from "@/components/ui/Seo";
 
-// Executive team. Each roleKey references a "members" translation key.
-const teamMembers = [
-  {
-    name: "Anas Elghoudane",
-    roleKeys: ["coPresident", "leadPhysicalAI", "academicRelations"],
-    linkedin: "https://www.linkedin.com/in/anas-elghoudane-a1240b2b6/",
-    github: "https://github.com/Nas01010101",
-  },
-  {
-    name: "Pierre Duhoux",
-    roleKeys: ["coPresident", "leadSafety", "academicRelations"],
-    linkedin: "https://www.linkedin.com/in/pierre-duhoux/",
-    github: "https://github.com/pierreduh",
-  },
-  {
-    name: "Alexandre Tancrède",
-    roleKeys: ["coPresident", "leadAI4Science"],
-    linkedin: "https://www.linkedin.com/in/alexandre-tancr%C3%A8de/",
-    github: "https://github.com/Alex64-1149",
-  },
-  {
-    name: "William Caron-Bastarache",
-    roleKeys: ["leadAgents", "fundingRelations"],
-    linkedin: "https://www.linkedin.com/in/william-caron-bastarache/",
-    github: "https://github.com/will13cb",
-  },
-  {
-    name: "Maryam Bani-Otero",
-    roleKeys: ["leadLifeSciences"],
-    linkedin: "https://www.linkedin.com/in/maryam-bani-otero/",
-    github: "https://github.com/maryambani",
-  },
-  {
-    name: "Quan Tran",
-    roleKeys: ["leadPhysicalAI", "marketing"],
-    linkedin: "https://www.linkedin.com/in/benhoangquan/",
-    github: "https://github.com/benhoangquan",
-  },
-];
-
-// Active members verified from LinkedIn
-const activeMembers: { name: string; linkedin: string; github?: string }[] = [
-  {
-    name: "Michael Diop",
-    linkedin: "https://www.linkedin.com/in/michael-diop-1aa688270/",
-  },
-  {
-    name: "Reem Habib",
-    linkedin: "https://www.linkedin.com/in/reem-habib-2b121320a/",
-  },
-  {
-    name: "Soumba Camara",
-    linkedin: "https://www.linkedin.com/in/soumba-camara-31707b1a4/",
-  },
-  {
-    name: "Amine Kobeissi",
-    linkedin: "https://www.linkedin.com/in/amine-kobeissi/",
-    github: "https://github.com/AKobeissi",
-  },
-];
-
-// Advisors data
-const advisors = [
-  {
-    name: "Arnaud Denis-Remillard",
-    linkedin: "https://www.linkedin.com/in/arnaud-denis-remillard-25b3a8296/",
-  },
-  {
-    name: "Jaydan Aladro Hawe",
-    linkedin: "https://www.linkedin.com/in/jaydanaladro/",
-  },
-];
+const PeopleList: React.FC<{
+  title: string;
+  people: { name: string; linkedin: string }[];
+}> = ({ title, people }) => {
+  const t = useTranslations("members");
+  return (
+    <div className="min-w-0 flex-[1_1_320px]">
+      <h2 className="mb-5 font-pixel text-[38px] leading-[1.1]">{title}</h2>
+      <ul className="divide-y divide-navy/20 border-y border-navy/20">
+        {people.map((person) => (
+          <li key={person.name}>
+            <SmartLink
+              href={person.linkedin}
+              aria-label={t("onLinkedIn", { name: person.name })}
+              className="row flex min-h-14 items-center justify-between gap-4 text-xl"
+            >
+              {person.name}
+              <ArrowUpRight />
+            </SmartLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
 
 const TeamPage: React.FC = () => {
   const t = useTranslations("members");
+  const tGroup = useTranslations("groups");
+  const tDuty = useTranslations("duties");
+  const tPhoto = useTranslations("joinUs");
 
   return (
     <>
-      <Head>
-        <title>{`${t("title")} | UdeM AI`}</title>
-        <meta name="description" content="Meet the team behind UdeM AI" />
-      </Head>
+      <Seo title={t("pageTitle")} description={t("description")} />
 
-      <main className="min-h-screen bg-cream pt-24">
-        <div className="container mx-auto px-6 max-w-4xl py-16">
-          <h1 className="text-5xl font-bold mb-4 text-seth-coral">
-            {t("title")}
-          </h1>
-          <p className="text-xl text-seth-coral/80 mb-12">{t("subtitle")}</p>
-
-          <ul className="space-y-6">
-            {teamMembers.map((member) => (
-              <li
-                key={member.name}
-                className="flex items-start gap-3 text-seth-coral"
-              >
-                <span className="text-2xl leading-7" aria-hidden="true">
-                  •
-                </span>
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <span className="text-xl font-semibold">{member.name}</span>
-                    {member.linkedin && (
-                      <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
-                        aria-label={`${member.name}'s LinkedIn`}
-                      >
-                        <Linkedin size={20} />
-                      </a>
-                    )}
-                    {member.github && (
-                      <a
-                        href={member.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
-                        aria-label={`${member.name}'s GitHub`}
-                      >
-                        <Github size={20} />
-                      </a>
-                    )}
-                  </div>
-                  <p className="text-base text-gray-700 mt-1">
-                    {member.roleKeys.map((key) => t(key)).join(" · ")}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          {/* Active Members Section */}
-          <h2 className="text-3xl font-bold mt-16 mb-4 text-seth-coral">
-            {t("generalMembersTitle")}
-          </h2>
-          <p className="text-lg text-seth-coral/80 mb-8">
-            {t("generalMembersSubtitle")}
+      <div className="flex flex-wrap items-stretch gap-y-8 bg-sky">
+        <div className="flex min-w-0 flex-[1_1_480px] flex-col justify-end gap-6 px-gutter py-[clamp(40px,6vw,88px)]">
+          <h1 className="text-balance font-pixel text-page">{t("title")}</h1>
+          <p className="max-w-[460px] text-xl leading-[1.45]">
+            {t("description")}
           </p>
-
-          <ul className="space-y-6">
-            {activeMembers.map((member) => (
-              <li
-                key={member.name}
-                className="flex items-start gap-3 text-seth-coral"
-              >
-                <span className="text-2xl leading-7" aria-hidden="true">
-                  •
-                </span>
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <span className="text-xl font-semibold">{member.name}</span>
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
-                      aria-label={`${member.name}'s LinkedIn`}
-                    >
-                      <Linkedin size={20} />
-                    </a>
-                    {member.github && (
-                      <a
-                        href={member.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
-                        aria-label={`${member.name}'s GitHub`}
-                      >
-                        <Github size={20} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          {/* Advisors Section */}
-          <h2 className="text-3xl font-bold mt-16 mb-4 text-seth-coral">
-            {t("advisorsTitle")}
-          </h2>
-          <p className="text-lg text-seth-coral/80 mb-8">
-            {t("advisorsSubtitle")}
-          </p>
-
-          <ul className="space-y-6">
-            {advisors.map((advisor) => (
-              <li
-                key={advisor.name}
-                className="flex items-start gap-3 text-seth-coral"
-              >
-                <span className="text-2xl leading-7" aria-hidden="true">
-                  •
-                </span>
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <span className="text-xl font-semibold">
-                      {advisor.name}
-                    </span>
-                    <a
-                      href={advisor.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-seth-coral hover:text-seth-coral/70 transition-colors"
-                      aria-label={`${advisor.name}'s LinkedIn`}
-                    >
-                      <Linkedin size={20} />
-                    </a>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
-      </main>
+        <Image
+          src="/images/home/group.jpg"
+          alt={tPhoto("photo")}
+          width={1800}
+          height={1350}
+          priority
+          className="min-h-[clamp(280px,38vw,540px)] w-0 min-w-[min(100%,320px)] flex-[1_1_480px] object-cover object-[50%_74%]"
+        />
+      </div>
+
+      <div className="px-gutter py-section">
+        <ul className="divide-y divide-navy/20 border-y border-navy/20">
+          {teamMembers.map((member) => (
+            <li
+              key={member.name}
+              className="row flex flex-wrap items-center gap-x-8 gap-y-2 py-6"
+            >
+              <h2 className="min-w-0 flex-[3_1_420px] text-name">
+                {member.name}
+              </h2>
+              <div className="min-w-0 flex-[2_1_260px]">
+                <p className="text-xl leading-[1.35]">
+                  {t(member.coPresident ? "coPresident" : "leadResearcher")}
+                </p>
+                <p className="text-slate">
+                  {[
+                    ...member.leads.map((key) => tGroup(key)),
+                    ...member.duties.map((key) => tDuty(key)),
+                  ].join(", ")}
+                </p>
+              </div>
+              <div className="flex gap-5">
+                <SmartLink
+                  href={member.linkedin}
+                  aria-label={t("onLinkedIn", { name: member.name })}
+                  className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+                >
+                  LinkedIn
+                </SmartLink>
+                <SmartLink
+                  href={member.github}
+                  aria-label={t("onGitHub", { name: member.name })}
+                  className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+                >
+                  GitHub
+                </SmartLink>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap gap-x-16 gap-y-14 pt-[clamp(56px,7vw,104px)]">
+          <PeopleList title={t("activeTitle")} people={activeMembers} />
+          <PeopleList title={t("advisorsTitle")} people={advisors} />
+        </div>
+      </div>
     </>
   );
 };

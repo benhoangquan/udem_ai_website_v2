@@ -1,221 +1,111 @@
-/* Add this to account for fixed navbar when scrolling to sections */
-@import "@fontsource/apfel-grotezk";
+@import "@fontsource/apfel-grotezk/400.css";
+@import "@fontsource/apfel-grotezk/700.css";
+/* Pixel font: page titles and section titles only. */
+@import "@fontsource/jersey-10";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
-
-#activities {
-  scroll-margin-top: 80px; /* Adjust based on your navbar height */
-}
-
-/* Typing cursor animation */
-.typing-cursor {
-  display: inline-block;
-  width: 3px;
-  animation: blink 1s step-end infinite;
-  margin-left: 2px;
-  opacity: 1;
-}
-
-@keyframes blink {
-  from,
-  to {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 4 100% 63%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
-    /* Custom color variables */
-    --seth-coral: 4 100% 63%;
-    --cream: 60 20% 97%;
-    --off-white: 60 10% 96%;
-    --dark-gray: 0 0% 20%;
+  html {
+    scroll-behavior: smooth;
   }
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    /* Custom color variables for dark mode */
-    --seth-coral: 4 85% 70%;
-    --cream: 240 10% 10%;
-    --off-white: 240 8% 8%;
-    --dark-gray: 0 0% 80%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings:
-      "rlig" 1,
-      "calt" 1;
+    @apply bg-white font-sans text-[17px] leading-normal text-navy antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme("colors.navy");
+    outline-offset: 3px;
+  }
+
+  /* A navy outline would disappear on the navy bands. */
+  .bg-navy :focus-visible {
+    outline-color: theme("colors.lemon");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Custom styles for Seth Rowden website */
-body {
-  font-family: "Apfel Grotezk";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@layer components {
+  /* A line in a list that is one big link. */
+  .row {
+    @apply transition-colors hover:bg-lemon;
+  }
 
-.project-card {
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform 0.2s ease-in-out;
-}
+  /* Every monospace font is forced to the same cell, so the globe stays round
+     whichever one the visitor has. */
+  .globe {
+    font-family: "DejaVu Sans Mono", Menlo, Consolas, "Courier New", monospace;
+    font-size: clamp(5.4px, 0.78vw, 11.6px);
+    line-height: 1;
+    letter-spacing: calc(0.602em - 1ch);
+  }
 
-.project-card:hover {
-  transform: translateY(-4px);
-}
-
-/* Main container class */
-.main-container {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Seth's signature typo style for headings */
-.seth-heading {
-  font-size: clamp(3rem, 7vw, 6rem); /* ⬅️ increased all values */
-  line-height: 1.1;
-  font-weight: 800;
-}
-
-.seth-heading-2 {
-  font-size: clamp(2rem, 7vw, 4rem); /* ⬅️ increased all values */
-  line-height: 1.1;
-  font-weight: 800;
-}
-
-.seth-heading-3 {
-  font-size: clamp(1.5rem, 7vw, 3rem); /* ⬅️ increased all values */
-  line-height: 1.1;
-  font-weight: 800;
-}
-
-.seth-heading-4 {
-  font-size: clamp(1rem, 7vw, 2rem); /* ⬅️ increased all values */
-  line-height: 1.1;
-  font-weight: 800;
-}
-
-/* Navigation dots for carousel */
-.nav-dots {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
-}
-
-.nav-dot {
-  width: 40px;
-  height: 4px;
-  margin: 0 4px;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
-}
-
-.nav-dot.active {
-  opacity: 1;
-}
-
-.nav-dot:not(.active) {
-  opacity: 0.4;
-}
-
-/* Rendered Markdown in blog posts (no typography plugin installed). */
-.post-body {
-  @apply text-lg leading-relaxed text-gray-800;
-}
-.post-body h2 {
-  @apply text-3xl font-bold mt-10 mb-4 text-seth-coral;
-}
-.post-body h3 {
-  @apply text-2xl font-semibold mt-8 mb-3 text-seth-coral;
-}
-.post-body p,
-.post-body ul,
-.post-body ol,
-.post-body pre,
-.post-body table,
-.post-body blockquote {
-  @apply mb-5;
-}
-.post-body ul {
-  @apply list-disc pl-6;
-}
-.post-body ol {
-  @apply list-decimal pl-6;
-}
-.post-body a {
-  @apply underline text-seth-coral;
-}
-.post-body code {
-  @apply bg-seth-coral/10 px-1 rounded;
-}
-.post-body pre {
-  @apply bg-gray-900 text-gray-100 p-4 rounded overflow-x-auto;
-}
-.post-body pre code {
-  @apply bg-transparent p-0;
-}
-.post-body blockquote {
-  @apply border-l-4 border-seth-coral/40 pl-4 italic;
-}
-.post-body img {
-  @apply rounded my-6 max-w-full;
-}
-.post-body th,
-.post-body td {
-  @apply border border-gray-300 px-3 py-2;
+  /* Rendered Markdown in blog posts and meeting notes. */
+  .post-body {
+    @apply text-xl leading-relaxed;
+  }
+  .post-body > * {
+    @apply max-w-[720px];
+  }
+  .post-body > * + * {
+    @apply mt-5;
+  }
+  .post-body > h2 {
+    @apply mt-14 text-[32px] leading-tight tracking-[-0.01em];
+  }
+  .post-body > h3 {
+    @apply mt-10 text-2xl leading-tight;
+  }
+  .post-body > :first-child {
+    @apply mt-0;
+  }
+  .post-body ul {
+    @apply list-disc pl-6;
+  }
+  .post-body ol {
+    @apply list-decimal pl-6;
+  }
+  .post-body li + li {
+    @apply mt-2;
+  }
+  .post-body a {
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .post-body code {
+    @apply rounded bg-lemon px-1 text-[0.9em];
+  }
+  .post-body pre {
+    @apply overflow-x-auto rounded-lg bg-navy p-5 text-white;
+  }
+  .post-body pre code {
+    @apply bg-transparent p-0;
+  }
+  .post-body blockquote {
+    @apply border-l-4 border-sky pl-5;
+  }
+  .post-body img {
+    @apply max-w-full;
+  }
+  /* Wide tables scroll on their own instead of stretching the page. */
+  .post-body table {
+    @apply block max-w-[960px] overflow-x-auto text-[17px] leading-normal;
+  }
+  .post-body th,
+  .post-body td {
+    @apply min-w-[160px] border-b border-navy/20 py-3 pr-6 text-left align-top;
+  }
 }

@@ -1,10 +1,12 @@
-import Head from "next/head";
 import Link from "next/link";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { useTranslations } from "next-intl";
 import { locales } from "@/i18n/config";
 import { getPosts } from "@/services/contentService";
 import { PostMeta } from "@/types/content";
+import { formatDate } from "@/lib/format";
+import PageHero from "@/components/ui/PageHero";
+import Seo from "@/components/ui/Seo";
 
 export default function BlogIndex({
   posts,
@@ -17,40 +19,36 @@ export default function BlogIndex({
 
   return (
     <>
-      <Head>
-        <title>{`${t("title")} | UdeM AI`}</title>
-        <meta name="description" content={t("description")} />
-      </Head>
-      <main className="min-h-screen bg-cream pt-24 text-seth-coral">
-        <div className="container mx-auto px-6 max-w-3xl py-16">
-          <h1 className="text-5xl font-bold mb-4">{t("title")}</h1>
-          <p className="text-xl text-seth-coral/80 mb-12">{t("description")}</p>
-          {posts.length === 0 ? (
-            <p className="text-2xl italic text-gray-600">{t("empty")}</p>
-          ) : (
-            <ul className="space-y-6">
-              {posts.map((post) => (
-                <li key={post.slug}>
-                  <Link
-                    href={`/${locale}/blog/${post.slug}`}
-                    className="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow"
-                  >
-                    <p className="text-sm text-gray-600 mb-1">
-                      {post.date} · {post.author}
-                    </p>
-                    <h2 className="text-2xl font-semibold mb-2">
-                      {post.title}
-                    </h2>
+      <Seo title={t("title")} description={t("description")} />
+      <PageHero title={t("title")} description={t("description")} />
+      <div className="px-gutter py-section">
+        {posts.length === 0 ? (
+          <p className="text-2xl text-slate">{t("empty")}</p>
+        ) : (
+          <ul className="divide-y divide-navy/20 border-y border-navy/20">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={`/${locale}/blog/${post.slug}`}
+                  className="row flex flex-wrap items-baseline gap-x-16 gap-y-3 py-8"
+                >
+                  <span className="flex-[1_1_220px] text-slate">
+                    {formatDate(post.date, locale)}
+                    <br />
+                    {post.author}
+                  </span>
+                  <span className="flex min-w-0 flex-[999_1_560px] flex-col gap-3">
+                    <h2 className="text-name">{post.title}</h2>
                     {post.summary && (
-                      <p className="text-gray-800">{post.summary}</p>
+                      <span className="text-xl">{post.summary}</span>
                     )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </main>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </>
   );
 }
