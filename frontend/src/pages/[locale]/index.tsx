@@ -86,7 +86,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       locale,
       hasResearch: getResearch().length > 0,
       notes: getMeetingNotes(),
-      projects: getProjects(locale),
+      projects: getProjects(locale).filter((p) => p.status === "active"),
       latestPost: getPosts(locale)[0] ?? null,
       messages,
     },

@@ -32,11 +32,6 @@ const ProjectsSection: React.FC<{ projects: ProjectItem[] }> = ({
             <span className="min-w-0 flex-[2_1_320px] empty:hidden nav:empty:block">
               {project.summary}
             </span>
-            <span className="flex-[0_1_220px] text-slate">
-              {project.status === "completed"
-                ? t("leadCompleted", { lead: project.lead })
-                : project.lead}
-            </span>
           </Link>
         ))}
       </div>

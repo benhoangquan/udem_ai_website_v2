@@ -8,8 +8,7 @@
     "research": "Recherche",
     "team": "Équipe",
     "reading": "Lectures",
-    "meetings": "Rencontres",
-    "blog": "Blogue"
+    "meetings": "Rencontres"
   },
   "hero": {
     "title": "Des articles d’IA le vendredi, des projets toute la semaine",
@@ -19,7 +18,7 @@
     "globe": "Un globe dessiné en caractères, avec l’Université de Montréal indiquée",
     "when": "Tous les vendredis, 12 h 45 à 13 h 45",
     "where": "Local AA-1207",
-    "changes": "Présentation d’article hebdomadaire. Les changements de local ou d’heure sont annoncés sur Discord."
+    "changes": "Les changements de local ou d’heure sont annoncés sur Discord."
   },
   "meetings": {
     "title": "Rencontre manquée?",
@@ -64,7 +63,6 @@
     "active": "En cours",
     "completed": "Terminé",
     "lead": "Responsable",
-    "leadCompleted": "{lead} (terminé)",
     "members": "Membres",
     "topics": "Sujets",
     "view": "Voir le projet",
@@ -74,7 +72,7 @@
   },
   "resources": {
     "title": "Article de la semaine",
-    "description": "{authors}, {year}. Lisez-le avant de venir, ou venez simplement écouter.",
+    "description": "Lisez-le avant de venir, ou venez simplement écouter.",
     "read": "Lire sur arXiv",
     "previous": "Articles précédents"
   },
@@ -109,13 +107,14 @@
   "members": {
     "pageTitle": "Équipe",
     "title": "Les gens derrière le club, 2026-27",
-    "description": "Une coprésidence à trois et des responsables pour chaque groupe de recherche. Écrivez-leur sur Discord.",
+    "description": "Écrivez-leur sur Discord.",
     "coPresident": "Coprésidence",
     "leadResearcher": "Responsable de recherche",
     "activeTitle": "Membres actifs",
     "advisorsTitle": "Conseillers",
     "onLinkedIn": "{name} sur LinkedIn",
-    "onGitHub": "{name} sur GitHub"
+    "onGitHub": "{name} sur GitHub",
+    "metaDescription": "Coprésidence, responsables de recherche, membres actifs et conseillers d’UdeM AI."
   },
   "research": {
     "title": "Recherche",

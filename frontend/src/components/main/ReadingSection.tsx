@@ -52,12 +52,7 @@ const ReadingSection: React.FC = () => {
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-8 self-center pb-[clamp(56px,7vw,104px)]">
         <div className="flex flex-col items-start gap-5">
           <h2 className="font-pixel text-section">{t("title")}</h2>
-          <p className="max-w-[440px]">
-            {t("description", {
-              authors: paperOfTheWeek.shortAuthors,
-              year: String(paperOfTheWeek.year),
-            })}
-          </p>
+          <p className="max-w-[440px]">{t("description")}</p>
           <ButtonLink href={paperOfTheWeek.link}>{t("read")}</ButtonLink>
         </div>
         <div>

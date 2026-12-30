@@ -5,6 +5,14 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  redirects: async () => [
+    // This post repeated the team page, so it was removed.
+    {
+      source: "/:locale(en|fr)/blog/2026-27-team",
+      destination: "/:locale/team",
+      permanent: false,
+    },
+  ],
   images: {
     unoptimized: true,
     domains: [

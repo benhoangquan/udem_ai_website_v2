@@ -26,11 +26,10 @@ const Navbar: React.FC = () => {
   const items: NavItem[] = (
     [
       ["projects", "/projects"],
-      ["research", "/research"],
+      ["research", "#research"],
       ["team", "/team"],
       ["reading", "#resources"],
       ["meetings", "#meetings"],
-      ["blog", "/blog"],
     ] as const
   ).map(([key, path]) => ({
     href: `/${locale}${path}`,

@@ -8,8 +8,7 @@
     "research": "Research",
     "team": "Team",
     "reading": "Reading",
-    "meetings": "Meetings",
-    "blog": "Blog"
+    "meetings": "Meetings"
   },
   "hero": {
     "title": "Read AI papers on Friday, build with them all week",
@@ -19,7 +18,7 @@
     "globe": "A globe drawn in text characters, with Université de Montréal marked on it",
     "when": "Every Friday, 12:45 to 13:45",
     "where": "Room AA-1207",
-    "changes": "Weekly paper presentation. Room and time changes are posted on Discord."
+    "changes": "Room and time changes are posted on Discord."
   },
   "meetings": {
     "title": "Missed a meeting?",
@@ -64,7 +63,6 @@
     "active": "In progress",
     "completed": "Completed",
     "lead": "Lead",
-    "leadCompleted": "{lead} (completed)",
     "members": "Members",
     "topics": "Topics",
     "view": "View project",
@@ -74,7 +72,7 @@
   },
   "resources": {
     "title": "Paper of the week",
-    "description": "{authors}, {year}. Read it before you come, or just show up and follow along.",
+    "description": "Read it before you come, or just show up and follow along.",
     "read": "Read on arXiv",
     "previous": "Previous papers"
   },
@@ -109,13 +107,14 @@
   "members": {
     "pageTitle": "Team",
     "title": "The students who run it, 2026-27",
-    "description": "Three co-presidents and a lead for each research group. Write to any of them on Discord.",
+    "description": "Write to any of them on Discord.",
     "coPresident": "Co-president",
     "leadResearcher": "Lead researcher",
     "activeTitle": "Active members",
     "advisorsTitle": "Advisors",
     "onLinkedIn": "{name} on LinkedIn",
-    "onGitHub": "{name} on GitHub"
+    "onGitHub": "{name} on GitHub",
+    "metaDescription": "The co-presidents, research leads, active members and advisors of UdeM AI."
   },
   "research": {
     "title": "Research",

@@ -5,7 +5,6 @@ import { getResearch } from "@/services/contentService";
 import { ResearchItem } from "@/types/content";
 import { formatDate } from "@/lib/format";
 import { TextLink } from "@/components/ui/links";
-import ResearchGroupsSection from "@/components/main/ResearchGroupsSection";
 import PageHero from "@/components/ui/PageHero";
 import Seo from "@/components/ui/Seo";
 
@@ -21,7 +20,9 @@ export default function ResearchPage({
     <>
       <Seo title={t("title")} description={t("description")} />
       <PageHero title={t("title")} description={t("description")} />
-      {research.length > 0 && (
+      {research.length === 0 ? (
+        <p className="px-gutter py-section text-xl">{t("empty")}</p>
+      ) : (
         <div className="divide-y divide-navy/20 px-gutter py-section">
           {research.map((item) => (
             <article
@@ -50,7 +51,6 @@ export default function ResearchPage({
           ))}
         </div>
       )}
-      <ResearchGroupsSection aside={research.length === 0 && t("empty")} />
     </>
   );
 }

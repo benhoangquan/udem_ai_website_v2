@@ -42,7 +42,7 @@ const TeamPage: React.FC = () => {
 
   return (
     <>
-      <Seo title={t("pageTitle")} description={t("description")} />
+      <Seo title={t("pageTitle")} description={t("metaDescription")} />
 
       <div className="flex flex-wrap items-stretch gap-y-8 bg-sky">
         <div className="flex min-w-0 flex-[1_1_480px] flex-col justify-end gap-6 px-gutter py-[clamp(40px,6vw,88px)]">

@@ -1,8 +1,6 @@
 export const paperOfTheWeek = {
   title: "The Universal Weight Subspace Hypothesis",
   arxivId: "2512.05117",
-  shortAuthors: "Kaushik et al.",
-  year: 2025,
   authors: [
     "Prakhar Kaushik",
     "Shravan Chaudhari",
