@@ -11,14 +11,50 @@
     "meetings": "Rencontres"
   },
   "hero": {
-    "title": "Des articles d’IA le vendredi, des projets toute la semaine",
-    "description": "UdeM AI est le club étudiant d’intelligence artificielle de l’Université de Montréal. Passez à une rencontre ou joignez un groupe de recherche.",
+    "title": "UdeM AI",
+    "subtitle": "Club d’IA de l’Université de Montréal",
+    "description": "Discussions d’articles chaque vendredi, groupes de recherche ouverts et projets étudiants en IA au pavillon André-Aisenstadt.",
     "discord": "Rejoindre le Discord",
     "projects": "Voir les projets",
-    "globe": "Un globe dessiné en caractères, avec l’Université de Montréal indiquée",
     "when": "Tous les vendredis, 12 h 45 à 13 h 45",
     "where": "Local AA-1207",
-    "changes": "Les changements de local ou d’heure sont annoncés sur Discord."
+    "changes": "Les changements de local ou d’heure sont annoncés sur Discord.",
+    "brain": {
+      "aria": "Cerveau humain 3D en caractères ASCII affichant l’activation corticale prédite par la régression ridge NeuroQuery. Cliquez pour ouvrir les options et l’explication.",
+      "loading": "Chargement du cortex...",
+      "noMatch": "Aucun terme NeuroQuery reconnu",
+      "hint": "Cliquer sur le cerveau pour tester · glisser pour tourner",
+      "panelLabel": "Options d’activation cérébrale et détails du modèle",
+      "views": {
+        "latL": "Lat G",
+        "iso": "3/4",
+        "dorsal": "Haut",
+        "latR": "Lat D"
+      },
+      "pause": "Pause",
+      "spin": "Tourner",
+      "close": "Fermer",
+      "hoverDefault": "Survoler le cortex pour inspecter une parcelle Schaefer-100",
+      "cerebellum": "Cervelet · folia horizontales (référence anatomique)",
+      "brainstem": "Tronc cérébral · pont et bulbe (référence anatomique)",
+      "medialWall": "Paroi médiale (cortex fsaverage5)",
+      "inputLabel": "Sujet pour prédire l’activation cérébrale",
+      "placeholder": "Tapez un sujet (ex. robotique, langage, mémoire, récompense)...",
+      "presets": {
+        "vision": "Vision par ordinateur",
+        "physical": "IA physique",
+        "language": "Langage et LLM",
+        "math": "Maths et raisonnement",
+        "rl": "RL et récompense",
+        "reading": "Lecture d’articles"
+      },
+      "networksLabel": "Score Z moyen sur les 7 réseaux fonctionnels de Yeo",
+      "matched": "Termes reconnus ({count}) : {terms}",
+      "tryTerms": "Essayez : vision, moteur, parole, mémoire, récompense, calcul",
+      "vsFull": "vs NeuroQuery complet",
+      "howTitle": "Fonctionnement (<0,5 ms dans le navigateur) :",
+      "howBody": "Les mots sont projetés par TF-IDF et la table de synonymes NeuroQuery dans une décomposition SVD de rang 24 du modèle pré-entraîné NeuroQuery (13 459 études IRMf humaines, Dockès et al. eLife 2020), moyenné sur 16 429 voxels corticaux en 100 parcelles Schaefer-2018 (r moyen = 0,95). Surface : 11 200 sommets pia FreeSurfer fsaverage5 ombrés par profondeur sulcale et courbure gyrale à 6 mm ; le cervelet et le tronc cérébral servent uniquement de repère anatomique MNI-RAS."
+    }
   },
   "meetings": {
     "title": "Rencontre manquée?",
