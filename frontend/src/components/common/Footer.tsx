@@ -1,5 +1,5 @@
 import React from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { SmartLink } from "@/components/ui/links";
 import {
   CLUB_EMAIL,
@@ -10,14 +10,12 @@ import {
 
 const Footer: React.FC = () => {
   const t = useTranslations("footer");
-  const locale = useLocale();
 
   const links = [
     { href: DISCORD_URL, label: "Discord" },
     { href: INSTAGRAM_URL, label: "Instagram" },
     { href: LINKEDIN_URL, label: "LinkedIn" },
     { href: `mailto:${CLUB_EMAIL}`, label: CLUB_EMAIL },
-    { href: `/${locale}/about`, label: t("about") },
   ];
 
   return (
