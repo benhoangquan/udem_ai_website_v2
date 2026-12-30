@@ -372,7 +372,7 @@ const AsciiBrain: React.FC = () => {
           setDragging(false);
         }}
         onPointerLeave={handlePointerLeave}
-        className={`relative h-[340px] w-full select-none touch-none sm:h-[410px] lg:h-[465px] ${
+        className={`relative h-[340px] w-full select-none touch-pan-y sm:h-[410px] lg:h-[465px] ${
           dragging ? "cursor-grabbing" : "cursor-pointer"
         }`}
       >
