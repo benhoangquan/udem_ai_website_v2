@@ -45,15 +45,6 @@
     @apply transition-colors hover:bg-lemon;
   }
 
-  /* Every monospace font is forced to the same cell, so the globe stays round
-     whichever one the visitor has. */
-  .globe {
-    font-family: "DejaVu Sans Mono", Menlo, Consolas, "Courier New", monospace;
-    font-size: clamp(5.4px, 0.78vw, 11.6px);
-    line-height: 1;
-    letter-spacing: calc(0.602em - 1ch);
-  }
-
   /* Rendered Markdown in blog posts and meeting notes. */
   .post-body {
     @apply text-xl leading-relaxed;

@@ -11,14 +11,50 @@
     "meetings": "Meetings"
   },
   "hero": {
-    "title": "Read AI papers on Friday, build with them all week",
-    "description": "UdeM AI is the student artificial intelligence club at Université de Montréal. Drop in on a weekly meeting or join a research group.",
+    "title": "UdeM AI",
+    "subtitle": "Université de Montréal AI Club",
+    "description": "Weekly paper discussions, open research groups, and student ML projects at Pavillon André-Aisenstadt.",
     "discord": "Join on Discord",
     "projects": "See the projects",
-    "globe": "A globe drawn in text characters, with Université de Montréal marked on it",
     "when": "Every Friday, 12:45 to 13:45",
     "where": "Room AA-1207",
-    "changes": "Room and time changes are posted on Discord."
+    "changes": "Room and time changes are posted on Discord.",
+    "brain": {
+      "aria": "Interactive 3D ASCII human brain showing cortical activation predicted by NeuroQuery ridge regression. Click to open options and explanation.",
+      "loading": "Loading cortex...",
+      "noMatch": "No NeuroQuery term matched",
+      "hint": "Click brain to prompt & inspect · drag to turn",
+      "panelLabel": "Brain activation controls and model details",
+      "views": {
+        "latL": "L Lat",
+        "iso": "3/4",
+        "dorsal": "Top",
+        "latR": "R Lat"
+      },
+      "pause": "Pause",
+      "spin": "Spin",
+      "close": "Close",
+      "hoverDefault": "Hover cortex to inspect Schaefer-100 parcel",
+      "cerebellum": "Cerebellum · horizontal folia (anatomical reference)",
+      "brainstem": "Brainstem · pons & medulla (anatomical reference)",
+      "medialWall": "Medial wall (fsaverage5 cortex)",
+      "inputLabel": "Prompt for predicted brain activation",
+      "placeholder": "Type any topic (e.g. motor robotics, reading, reward)...",
+      "presets": {
+        "vision": "Computer vision",
+        "physical": "Physical AI",
+        "language": "Language & LLMs",
+        "math": "Math & reasoning",
+        "rl": "RL & reward",
+        "reading": "Reading papers"
+      },
+      "networksLabel": "Mean Z-score across the 7 Yeo functional networks",
+      "matched": "Matched ({count}): {terms}",
+      "tryTerms": "Try: vision, motor, speech, memory, reward, math",
+      "vsFull": "vs full NeuroQuery",
+      "howTitle": "How it works (<0.5 ms in browser):",
+      "howBody": "Prompt tokens map via TF-IDF and the NeuroQuery synonym table into a rank-24 SVD compression of the pretrained NeuroQuery smoothed ridge model (13,459 human fMRI studies, Dockès et al. eLife 2020), averaged from 16,429 cortical voxels onto 100 Schaefer-2018 parcels (mean r = 0.95 vs full model). Surface: 11,200 FreeSurfer fsaverage5 pial vertices shaded with sulcal depth and 6 mm gyral curvature; cerebellum and brainstem are MNI-RAS anatomical reference only."
+    }
   },
   "meetings": {
     "title": "Missed a meeting?",

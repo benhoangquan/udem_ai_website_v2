@@ -2,7 +2,7 @@ import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ButtonLink, TextLink } from "@/components/ui/links";
 import { DISCORD_URL } from "@/data/links";
-import AsciiGlobe from "./AsciiGlobe";
+import AsciiBrain from "./AsciiBrain";
 
 const HeroSection: React.FC = () => {
   const t = useTranslations("hero");
@@ -10,19 +10,24 @@ const HeroSection: React.FC = () => {
 
   return (
     <section className="overflow-hidden bg-sky">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-10 px-gutter pt-[clamp(32px,4vw,56px)]">
-        <div className="flex min-w-0 flex-[1_1_500px] flex-col gap-7 pb-[clamp(0px,5vw,72px)]">
-          <h1 className="text-balance font-pixel text-page">{t("title")}</h1>
-          <p className="max-w-[480px] text-xl leading-[1.45]">
+      <div className="grid grid-cols-1 items-center gap-x-8 gap-y-8 px-gutter pb-8 pt-[clamp(24px,3.5vw,48px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <div>
+            <h1 className="font-pixel text-page">{t("title")}</h1>
+            <p className="mt-3 text-[clamp(24px,2.8vw,36px)] font-bold leading-[1.12] tracking-[-0.025em]">
+              {t("subtitle")}
+            </p>
+          </div>
+          <p className="max-w-[460px] text-xl leading-[1.45]">
             {t("description")}
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href={DISCORD_URL}>{t("discord")}</ButtonLink>
             <TextLink href={`/${locale}/projects`}>{t("projects")}</TextLink>
           </div>
         </div>
-        <div className="mx-auto mb-[clamp(-150px,-9vw,-48px)]">
-          <AsciiGlobe label={t("globe")} />
+        <div className="min-w-0 w-full">
+          <AsciiBrain />
         </div>
       </div>
       <div className="relative flex flex-wrap items-center justify-between gap-x-10 gap-y-3 bg-navy px-gutter py-6 text-white">
